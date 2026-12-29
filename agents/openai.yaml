@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Analytics and Dashboard Design Basics"
+  short_description: "Plan, verify and present analysis with ten dashboard templates"
+  default_prompt: "Use $data-analytics-and-dashboard-design-basics to establish the stakeholder decision, select a dashboard template, verify the evidence and deliver a tested analysis."

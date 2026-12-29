@@ -1,0 +1,6 @@
+run_id,snapshot_id,check_id,scope,expected,observed,impact,status,owner,evidence,disposition,severity
+trial_01,demo_01,join_grain,paid order to lines,2 rows and 6000 cents,3 rows and 9000 cents,Overstates paid value by 3000 cents,fail,Analyst,references/data-engineering.md#measure-join-inflation,Reject direct join. Aggregate lines before joining in run_01,blocking
+run_01,demo_01,unique_keys,"orders, lines, daily_close",0 invalid key groups,0 invalid key groups,Required for counts,pass,Analyst,references/data-engineering.md#check-the-grain-before-filtering,Continue,none
+run_01,demo_01,coverage,"orders, lines, daily_close",0 invalid or unmatched records,0 invalid or unmatched records,Required for attribution and controls,pass,Analyst,references/data-engineering.md#check-values-and-coverage,Continue,none
+run_01,demo_01,join_grain,paid order to grouped lines,2 rows and 6000 cents,2 rows and 6000 cents,Preserves paid value,pass,Analyst,references/data-engineering.md#reconcile-to-the-close,Use grouped join,none
+run_01,demo_01,daily_control,paid USD orders on 2025-03-01,0 orders and 0 cents difference,0 orders and 0 cents difference,Required for daily close,pass,Store manager,references/data-engineering.md#reconcile-to-the-close,Ready for consumer view check,none

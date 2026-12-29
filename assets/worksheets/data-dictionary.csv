@@ -1,0 +1,13 @@
+table_name,grain,field_name,data_type,unit,definition,allowed_values,missing_rule,key_role,source_field,transformation,sensitivity
+orders,One current row per order,order_id,TEXT,identifier,Unique order reference,Nonblank,Required,Primary key,orders.order_id,As provided,Synthetic
+orders,One current row per order,status,TEXT,category,Current payment state,paid or open,Required,None,orders.status,As provided,Synthetic
+orders,One current row per order,paid_at,TEXT,UTC second,Payment event time,YYYY-MM-DDThh:mm:ssZ,Required for paid and null for open,None,orders.paid_at,As provided,Synthetic
+orders,One current row per order,currency,TEXT,currency code,Order denomination,USD,Required,None,orders.currency,As provided,Synthetic
+orders,One current row per order,total_cents,INTEGER,USD cents,"Amount after discounts before tax, shipping and refunds",Nonnegative integer,Required,None,orders.total_cents,As provided,Synthetic
+lines,One line per order and line number,order_id,TEXT,identifier,Parent order and currency reference,Existing orders.order_id,Required,Composite key part 1 and foreign key,lines.order_id,As provided,Synthetic
+lines,One line per order and line number,line_no,INTEGER,ordinal,Line number within order,Positive integer,Required,Composite key part 2,lines.line_no,As provided,Synthetic
+lines,One line per order and line number,line_cents,INTEGER,USD cents,Line contribution to order total,Nonnegative integer,Required,None,lines.line_cents,As provided,Synthetic
+daily_close,One row per UTC day and currency,day_utc,TEXT,UTC day,Reporting date of close,YYYY-MM-DD,Required,Composite key part 1,daily_close.day_utc,As provided,Synthetic
+daily_close,One row per UTC day and currency,currency,TEXT,currency code,Close denomination,USD,Required,Composite key part 2,daily_close.currency,As provided,Synthetic
+daily_close,One row per UTC day and currency,paid_orders,INTEGER,orders,Cashier count of paid orders,Nonnegative integer,Required,None,daily_close.paid_orders,As provided,Synthetic
+daily_close,One row per UTC day and currency,paid_cents,INTEGER,USD cents,Cashier value of paid orders on the same basis as total_cents,Nonnegative integer,Required,None,daily_close.paid_cents,As provided,Synthetic

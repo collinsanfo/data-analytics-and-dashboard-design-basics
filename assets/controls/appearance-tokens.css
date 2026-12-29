@@ -1,0 +1,14 @@
+/* Dashboard appearance follows the one-click switch when a choice was made. */
+:root[data-app-appearance="system"]{--sa-app-mode:system;--sa-app-width:1px}
+:root[data-app-appearance="light"]{--sa-app-mode:light;--sa-app-width:2px}
+:root[data-app-appearance="dark"]{--sa-app-mode:dark;--sa-app-width:3px}
+:root:has(.sa-appearance[data-mode="dark"]){
+  color-scheme:dark !important;
+  --lightningcss-light:  !important;
+  --lightningcss-dark:initial !important;
+}
+:root:has(.sa-appearance[data-mode="light"]){
+  color-scheme:light !important;
+  --lightningcss-light:initial !important;
+  --lightningcss-dark:  !important;
+}

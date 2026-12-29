@@ -1,0 +1,45 @@
+source,row,key,status,reason
+orders,2,O01,included,
+orders,3,O02,included,
+orders,4,O03,included,
+orders,5,O04,included,
+orders,6,O05,included,
+orders,7,O06,included,
+orders,8,O07,included,
+orders,9,O08,included,
+orders,10,O09,excluded,incomplete follow-up
+orders,11,O10,excluded,cancelled
+orders,12,O01,quarantined,duplicate copy
+lines,2,L01,included,
+lines,3,L02,included,
+lines,4,L03,included,
+lines,5,L04,included,
+lines,6,L05,included,
+lines,7,L06,included,
+lines,8,L07,included,
+lines,9,L08,included,
+lines,10,L09,included,
+lines,11,L10,included,
+lines,12,L11,included,
+lines,13,L12,included,
+lines,14,L13,included,
+lines,15,L14,included,
+lines,16,L15,included,
+lines,17,L16,included,
+lines,18,L17,excluded,order excluded
+lines,19,L18,excluded,order excluded
+lines,20,L19,quarantined,invalid quantity or category
+lines,21,L20,quarantined,unknown order
+returns,2,R01,included,
+returns,3,R02,included,
+returns,4,R03,included,
+returns,5,R04,excluded,late return
+returns,6,R05,included,
+returns,7,R06,included,
+returns,8,R07,included,
+returns,9,R08,included,
+returns,10,R09,included,
+returns,11,R09,quarantined,duplicate copy
+returns,12,R10,excluded,line excluded
+returns,13,R11,quarantined,unknown or invalid line
+returns,14,R12,quarantined,invalid quantity or date

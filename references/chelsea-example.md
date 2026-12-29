@@ -1,0 +1,17 @@
+# Worked case · Chelsea’s missing 17 points
+
+This is a historical example from the completed Chelsea project. It illustrates how a decision changes as the evidence gets more specific. Recompute results if the source version, time window or assumptions change.
+
+1. **Stakeholder.** Assume a sporting director deciding what the coaching staff should review first. Where did the gap to the previous season emerge, and would protecting leads alone explain the decline? Use Premier League points and finishing position. Separate coaching questions from recruitment decisions that need player-level evidence.
+2. **Source.** Start with version 4 of [NightlyData’s English Football Analytics Open Data](https://www.kaggle.com/datasets/nightlydata/english-football-analytics-open-data). Restrict the example to the Premier League from 2023/24 through 2025/26. Separate match outcomes from the sequence of goals.
+3. **Preparation.** Order games by kick-off. Reconcile 1,140 fixtures, 2,280 team appearances and 114 Chelsea matches. Flag four missing goals restored from club reports across three fixtures. Reconcile 3,406 goals against half-time and full-time scores. Preserve the recorded outcomes. Apply league deductions to standings.
+4. **Exploration.** Chelsea fell from 69 points and fourth place to 52 and tenth. The gap was one point after 29 matches. The final nine yielded 20 points a year earlier and four in the latest season. The 16-point late decline and 15-point home decline overlap. Adding them would count some fixtures twice.
+5. **Testing.** All 19 points dropped from winning positions occurred in the first 29 matches. Chelsea conceded first in eight of the last nine. In a separate scenario, turn the four home leads still held at minute 60 that slipped away into one-goal wins, keeping Chelsea’s goals fixed. Recalculate both teams in each game. Chelsea and Villa finish level on 62, with Chelsea fourth on goal difference, +13 versus +5. Check all 128 subsets of seven home leads lost. These are hypothetical results. The combinations have no assigned probabilities.
+6. **Presentation.** Put the points gap first. Let the reader compare the league, inspect the run-in, open individual games and replay scenarios. Keep Chelsea visible on page one at its real rank. Use real transparent crests and a trophy cutout where helpful. Move methodology out of the main view.
+7. **Action.** Propose two separate reviews. The coaching staff can examine the opening phase of late fixtures and separately review protection of home leads. Monitor first concessions and points dropped per match led, with counts and a fixed review period. Obtain chance quality and player-role evidence before recommending recruitment.
+
+**Transfer the method.** In retail, a decline concentrated in the final month and a decline in one region may describe the same lost sales. Check the intersection. Separate customers who never converted from customers who bought and returned a product. Each problem suggests a different action.
+
+## Role-specific Chelsea dashboards
+
+Use [Stakeholder views](stakeholder-views.md) when the assignment includes the board, coaching staff and analysts. Give each group its own first screen and acceptance test. Present targets as proposals. In the 2025/26 example, keep the 13-point gap to fourth, 17-point season decline, 15-point home decline and 17 points left on the table after taking a home lead distinct. Fixture count and scoring-event count are different, especially if a match includes several equalisers.

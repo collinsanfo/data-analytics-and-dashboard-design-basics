@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choose a dashboard · Data Analytics and Dashboard Design Basics</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f4f3ef;--sheet:#fff;--fg:#1a222d;--muted:#505b6b;--stroke:#dedfdd;--focus:#2262d3}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101820;--sheet:#1c2631;--fg:#f1f3f5;--muted:#c0cbd7;--stroke:#374452;--focus:#97c6ff}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1200px,93%);margin:0 auto;padding:clamp(16px,4vw,48px) 0 max(30px,env(safe-area-inset-bottom))}
+header,.actions,.between,.choices,.results{display:flex;gap:12px;align-items:center}
+header,.between{justify-content:space-between}
+h1,h2,p{margin:0}
+h1,h2{letter-spacing:-.045em;line-height:1.15;font-weight:650}
+h1{font-size:clamp(25px,3vw,40px)}
+h2{font-size:clamp(26px,3vw,36px)}
+p{color:var(--muted)}
+main>p{margin:7px 0 25px}
+button,.action,select{cursor:pointer;background:var(--sheet);color:var(--fg);border:1px solid var(--stroke);border-radius:14px;min-height:44px;font:inherit;font-weight:600;transition:background .22s,transform .22s}
+button:hover,.action:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#theme{border-radius:50%;width:46px;flex-shrink:0;display:grid;place-items:center}
+#theme svg{width:24px}
+#layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;align-items:start}
+nav{display:grid;gap:5px}
+nav button{background:transparent;display:flex;align-items:center;gap:12px;border-color:transparent;text-align:left;padding:7px 11px;line-height:1.25}
+nav small{display:block;color:var(--muted);font-weight:450;margin-top:3px}
+nav .number{font-size:14px;border-radius:12px;display:grid;place-items:center;min-width:40px;height:40px;background:var(--tint);color:var(--ink);font-variant-numeric:tabular-nums}
+nav button[aria-pressed=true],nav button:hover{background:var(--sheet);border-color:var(--stroke)}
+nav button[aria-pressed=true] .number{background:var(--ink);color:white}
+article{min-width:0;background:var(--sheet);padding:clamp(17px,2.4vw,32px);border-radius:26px;border:1px solid var(--stroke);box-shadow:0 12px 35px #0e233609}
+#topic{margin:6px 0 20px}
+#stage{border-radius:20px;position:relative;display:grid;background:linear-gradient(130deg,var(--ink),color-mix(in srgb,var(--ink),black 29%));color:white;grid-template-columns:41% 59%;align-items:center;overflow:hidden;padding:clamp(14px,2vw,26px)}
+#figure{font-size:clamp(40px,5vw,70px);font-weight:600;letter-spacing:-.055em;font-variant-numeric:tabular-nums;line-height:1.3}
+#delta{color:var(--tint);font-size:14px}
+#measure{font-weight:560}
+#scene svg{display:block;width:100%;overflow:visible}
+#scene .meter{transform-origin:0 0;transition:transform .65s cubic-bezier(.15,.62,.14,1)}
+#scene .turn{transform-origin:189px 80px;animation:rotate 16s infinite linear}
+#scene .float{animation:float 4s ease-in-out infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-5px)}}
+.scale{height:5px;max-width:180px;border-radius:4px;background:#ffffff33;margin-top:17px}
+#bar{display:block;height:100%;border-radius:4px;background:var(--tint);transition:width .6s}
+.choices{margin:16px 0 18px;flex-wrap:wrap;justify-content:space-between}
+#periods{display:flex;gap:3px;padding:3px;border:1px solid var(--stroke);border-radius:17px}
+#periods button{min-width:49px;min-height:42px;border:0;background:transparent}
+#periods button[aria-pressed=true],#copy{background:var(--ink);color:#fff}
+.sample,.hint{font-size:14px;color:var(--muted)}
+#detail{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.3fr);gap:24px;font-size:15px}
+#detail>div{border-top:1px solid var(--stroke);padding-top:13px}
+#detail p{margin:5px 0}
+.actions{margin-top:19px;flex-wrap:wrap}
+.action,#copy{padding:10px 16px;text-decoration:none;font-size:15px}
+#copy{border:1px solid #ffffff3d}
+#status{font-size:14px}
+#mobile{display:none;width:100%;padding:0 10px}
+#fallback{width:100%;margin-top:12px;font:inherit;min-height:120px}
+[hidden]{display:none!important}
+#why{display:block;margin-top:14px}
+@media(max-width:940px){#layout{grid-template-columns:235px minmax(0,1fr);gap:10px}nav button{font-size:14px}#detail{grid-template-columns:1fr;gap:12px}}
+@media(max-width:760px){#layout{display:block}nav{display:none}#mobile{display:block;margin:0 0 12px}main>p{font-size:14px;margin:6px 0 13px}#topic{font-size:15px;margin-bottom:14px}#stage{grid-template-columns:1fr;padding:16px}#scene{max-width:330px;width:100%;margin:0 auto}#figure{font-size:43px}#stage .scale{display:none}#stage>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}#figure{grid-column:2;grid-row:1/3}#delta{font-size:12px}#measure{font-size:14px}#periods{gap:1px}#periods button{min-width:45px}#periods,.choices{justify-content:space-between}.choices{gap:9px}.sample{font-size:12px}.actions{gap:6px}.action,#copy{font-size:14px;padding:10px 12px}}
+@media(max-width:400px){.choices{justify-content:center}#figure{font-size:33px}#measure{font-size:13px}.actions>*{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1 id="title">Choose a dashboard</h1>
+<button id="theme" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></button>
+</header>
+<p id="intro">Ten design sketches. Select a study and change the sample period.</p>
+<div id="layout">
+<nav id="list" aria-label="Dashboard templates"></nav>
+<select id="mobile" aria-label="Choose a template"></select>
+<article>
+<h2 id="design"></h2>
+<p id="topic"></p>
+<div id="stage">
+<div aria-live="polite" aria-atomic="true">
+<div id="measure"></div><div id="figure"></div><div id="delta"></div>
+<div class="scale"><span id="bar"></span></div>
+</div>
+<div id="scene" aria-hidden="true"></div>
+</div>
+<div class="choices"><div id="periods" role="group" aria-label="Sample period"></div><span class="sample">Synthetic data · Four periods</span></div>
+<div id="detail">
+<div><strong>One row per</strong><p id="grain"></p><strong id="why">Views</strong><p id="roles"></p></div>
+<div><strong>First check</strong><p id="check"></p><p id="warning"></p></div>
+</div>
+<div class="actions">
+<button id="copy">Copy brief</button><a id="recipe" class="action">Read design guide</a>
+<span id="status" role="status"></span>
+</div>
+<textarea id="fallback" hidden readonly aria-label="Select and copy the brief"></textarea>
+</article>
+</div>
+</main>
+<script type="application/json" id="templates">
+[
+  {
+    "key": "chelsea",
+    "study": "Chelsea",
+    "design": "Stadium puzzle",
+    "category": "Performance",
+    "decision": "Find where a points gap opened and which fixtures merit review.",
+    "grain": "Completed fixture × team",
+    "measure": "Points earned",
+    "unit": "pts",
+    "values": [
+      42,
+      49,
+      46,
+      57
+    ],
+    "max": 90,
+    "roles": [
+      "Board",
+      "Coaching",
+      "Analysts",
+      "Full dashboard"
+    ],
+    "check": "Compare seasons on the same rules. Reconcile results to standings before attributing lost leads.",
+    "warning": "Final outcomes are known but the event order is missing. Restrict conclusions to outcomes.",
+    "ink": "#2555ce",
+    "tint": "#bcdcff",
+    "format": "points"
+  },
+  {
+    "key": "airline",
+    "study": "British Airways",
+    "design": "Flight path",
+    "category": "Service",
+    "decision": "Compare punctuality across a network with uneven route volumes.",
+    "grain": "Route × carrier × reporting period",
+    "measure": "On-time departures",
+    "unit": "%",
+    "values": [
+      73,
+      82,
+      69,
+      87
+    ],
+    "max": 100,
+    "roles": [
+      "Board review",
+      "Operations team",
+      "Route analysts",
+      "Full dashboard"
+    ],
+    "check": "Rebuild scheduled departures from matched, cancelled and unmatched counts. Weight shared routes by exposure.",
+    "warning": "A ranking changes after restricting destinations. Show both populations.",
+    "ink": "#104a85",
+    "tint": "#e8f5ff",
+    "format": "percent"
+  },
+  {
+    "key": "grid",
+    "study": "NESO",
+    "design": "Wind turbine",
+    "category": "Operations",
+    "decision": "Find ramp events that a fixed inspection window misses.",
+    "grain": "Timestamp × system location",
+    "measure": "Peak demand",
+    "unit": "GW",
+    "values": [
+      34,
+      42,
+      38,
+      47
+    ],
+    "max": 60,
+    "roles": [
+      "Executive",
+      "Grid planning",
+      "System analyst",
+      "Full dashboard"
+    ],
+    "check": "Build a complete time grid. Separate the highest level from the largest change between readings.",
+    "warning": "Missing intervals span a peak. Exclude unsupported changes and expose coverage.",
+    "ink": "#006959",
+    "tint": "#adf0db",
+    "format": "amount"
+  },
+  {
+    "key": "terminal",
+    "study": "ADM",
+    "design": "Freight terminal",
+    "category": "Inventory",
+    "decision": "Explain a balance by category before changing procurement.",
+    "grain": "Quarter end × inventory class",
+    "measure": "Inventory value",
+    "unit": "$m",
+    "values": [
+      56,
+      71,
+      63,
+      82
+    ],
+    "max": 100,
+    "roles": [
+      "Finance",
+      "Procurement",
+      "Analysts",
+      "Full dashboard"
+    ],
+    "check": "Sum non-overlapping balance components to the reported total. Compare the same season and flag revisions.",
+    "warning": "Dollar values alone cannot identify physical volume or price effects.",
+    "ink": "#925022",
+    "tint": "#fce0ac",
+    "format": "amount"
+  },
+  {
+    "key": "campus",
+    "study": "Stony Brook",
+    "design": "Growing campus",
+    "category": "Resources",
+    "decision": "Prioritise resources without losing essential low-volume services.",
+    "grain": "Course listing × academic year",
+    "measure": "Registrations",
+    "unit": "seats",
+    "values": [
+      380,
+      510,
+      425,
+      570
+    ],
+    "max": 650,
+    "roles": [
+      "Leadership",
+      "Scheduling",
+      "Analysts",
+      "Full dashboard"
+    ],
+    "check": "Pair stable IDs across adjacent periods. Separate closures and renames from measured declines.",
+    "warning": "A small group may be required for progression. Check protected exceptions.",
+    "ink": "#8b363c",
+    "tint": "#f5dac4",
+    "format": "count"
+  },
+  {
+    "key": "checkout",
+    "study": "Google Merchandise Store",
+    "design": "Rotating device",
+    "category": "Conversion",
+    "decision": "Locate completion losses and distinguish tracking issues.",
+    "grain": "Distinct checkout session",
+    "measure": "Completion",
+    "unit": "%",
+    "values": [
+      39,
+      53,
+      47,
+      63
+    ],
+    "max": 100,
+    "roles": [
+      "Executive",
+      "Product",
+      "Analytics",
+      "Full dashboard"
+    ],
+    "check": "Reconcile five exclusive paths. Compare a purchase after checkout with the strict event sequence.",
+    "warning": "A repeated event may not be a new session. Check event and session totals separately.",
+    "ink": "#21539d",
+    "tint": "#cce6ff",
+    "format": "percent"
+  },
+  {
+    "key": "united",
+    "study": "Manchester United",
+    "design": "Stadium stress test",
+    "category": "Costs",
+    "decision": "Test wage commitments against revenue pressure and revised accounts.",
+    "grain": "Fiscal year × cost definition",
+    "measure": "Wage share",
+    "unit": "%",
+    "values": [
+      49,
+      41,
+      46,
+      37
+    ],
+    "max": 100,
+    "roles": [
+      "Finance director",
+      "Budget manager",
+      "Financial analyst",
+      "Full dashboard"
+    ],
+    "check": "Reconcile components to filed employee costs. Vary wages and revenue independently and recover the baseline.",
+    "warning": "A consolidated ratio does not establish a specific contract’s affordability.",
+    "ink": "#a32537",
+    "tint": "#ffd8ce",
+    "format": "percent"
+  },
+  {
+    "key": "london",
+    "study": "Airbnb London",
+    "design": "Paper doors",
+    "category": "Markets",
+    "decision": "Compare local price gaps under matched samples and missing prices.",
+    "grain": "Listing × collection date",
+    "measure": "Median nightly gap",
+    "unit": "£",
+    "values": [
+      47,
+      64,
+      52,
+      81
+    ],
+    "max": 110,
+    "roles": [
+      "Market director",
+      "Pricing manager",
+      "Market analyst",
+      "Full dashboard"
+    ],
+    "check": "Subtract group medians on the same scope. Check missing-price bounds and minimum counts for each group.",
+    "warning": "Asking prices cannot establish occupancy. Require separate booking evidence.",
+    "ink": "#8c4235",
+    "tint": "#f8e0b8",
+    "format": "currency"
+  },
+  {
+    "key": "walmart",
+    "study": "Walmart",
+    "design": "Inventory truck",
+    "category": "Planning",
+    "decision": "Test seasonal close estimates using only information available at the time.",
+    "grain": "Fiscal quarter × filing vintage",
+    "measure": "Inventory value",
+    "unit": "$bn",
+    "values": [
+      45,
+      64,
+      56,
+      71
+    ],
+    "max": 80,
+    "roles": [
+      "Finance",
+      "Inventory planning",
+      "Inventory analysis",
+      "Annual review"
+    ],
+    "check": "Reconstruct each dated cutoff. Benchmark earlier rules against the first reported close.",
+    "warning": "The current fiscal year may contain a reported quarter and a future annual scenario.",
+    "ink": "#085eae",
+    "tint": "#c9e8ff",
+    "format": "amount"
+  },
+  {
+    "key": "vault",
+    "study": "JPMorgan Chase",
+    "design": "Bank vault",
+    "category": "Funding",
+    "decision": "Separate changes in funding mix from changes within each market.",
+    "grain": "Quarter end × geography × interest status",
+    "measure": "Interest-bearing share",
+    "unit": "%",
+    "values": [
+      61,
+      74,
+      68,
+      82
+    ],
+    "max": 100,
+    "roles": [
+      "Treasurer",
+      "Portfolio manager",
+      "Analyst",
+      "Full dashboard"
+    ],
+    "check": "Reconcile both classifications to one balance. Use average weights for the within and mix decomposition.",
+    "warning": "A higher share may reflect a changed geographic mix. Test a fixed-total scenario.",
+    "ink": "#155747",
+    "tint": "#c6ebd6",
+    "format": "percent"
+  }
+]
+</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const models=JSON.parse(byId('templates').textContent);
+const single=models.length===1;
+const find=()=>models.find(m=>m.key===location.hash.slice(1))||models[0];
+let model=find(),period=3;
+const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const rect=(x,y,w,h,fill,round=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${round}" fill="${fill}"/>`;
+const dot=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const path=(d,fill,stroke="none",width=1)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const group=(children,transform='',cls='')=>`<g transform="${transform}" class="${cls}">${children}</g>`;
+const ring=(x,y,r,col,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+function draw(m){
+  const c=m.tint,k=m.ink,w='#fff',p='#ffd275',d='#142f42',a='#ffffff35',f='#ffffff70';
+  const base=path('M18 202H370','none',f,1.4);
+  const mark=(x,y,width,height,fill)=>group(rect(0,-height,width,height,fill,1),`translate(${x} ${y})`,'fillHost').replace('<rect','<rect class="meter"');
+  let art='';
+  switch(m.key){
+  case 'chelsea':
+    art=path('M23 77L70 36H303L355 77L330 175H49Z',a,f,1.4)
+      +times(3,i=>path(`M${38+i*8} ${83+i*20}L79 ${52+i*17}H296L${340-i*8} ${83+i*20}`,'none',f,5))
+      +path('M87 100H286L335 182H41Z',k,c,2)
+      +path('M187 100V182M66 142H309','none',f,1.4)+ring(187,141,20,c)
+      +times(4,i=>group(path('M0 5Q0 0 5 0H63V17C83 9 83 39 63 31V52H0V31C20 39 20 9 0 17Z',i===2?p:w,k,1.3)
+      +rect(18,12,32,4,k)+rect(18,22,25,3,k)+rect(18,36,33,7,a),`translate(${52+64*i} ${i===2?128:143})`))
+      +times(2,i=>group(rect(0,6,3,69,w)+rect(-15,0,33,12,c)+rect(-12,3,27,6,w),`translate(${39+302*i} 24)`))
+      +mark(360,181,7,128,p);
+    break;
+  case 'airline':
+    art=path('M20 161Q100 30 180 91T360 32','none',f,2)
+      +times(4,i=>group(rect(0,0,51,17,a,9)+dot(13,2,9,a)+dot(27,-4,12,a),`translate(${26+82*i} ${i%2?181:51})`))
+      +group(group(path('M20 98L62 99L24 42L47 42L111 95L179 90L109 12L138 12L261 81L314 79Q349 80 357 94Q344 108 303 110L253 112L142 184H111L176 115L99 117L42 152H19L61 115L20 111Z',w)
+      +path('M62 99L24 42L47 42L111 95Z',p)+path('M176 115L253 112L142 184H111Z',c)
+      +times(17,i=>dot(125+i*10,100,2.1,k))+path('M316 86L336 88L343 94L316 94Z',d),'rotate(-9 178 101)'),'','float')
+      +rect(18,204,345,4,a)+rect(18,204,345,4,p).replace('<rect','<rect class="extent"');
+    break;
+  case 'grid':
+    art=path('M0 175Q73 130 175 178T380 147V219H0Z',a)+path('M0 202Q138 154 380 191V219H0Z',f)
+       +times(7,i=>mark(16+i*13,198,8,35+(i*19)%54,c))
+       +times(2,i=>group(path('M-3 72L0 0L3 72Z',c)+times(3,j=>group(path('M0 0L-3 -9L0 -47L2 -7Z',c),`rotate(${j*120-12})`)),`translate(${287+54*i} ${116+17*i})`))
+       +path('M180 206L186 80H192L199 206Z',w)+group(times(3,j=>group(path('M189 80L181 59Q182 21 189 3L194 58Z',w),`rotate(${j*120} 189 80)`)),'','turn')+dot(189,80,10,p)+dot(189,80,4,k);
+    break;
+  case 'terminal':
+    art=times(3,i=>group(rect(0,47,63,113,a,5)+mark(4,156,55,104,c)+path('M0 47L31 23L63 47Z',w)+rect(25,17,12,12,p)+rect(40,52,4,99,a)+times(5,j=>rect(5,60+j*20,13,1.6,k)),`translate(${43+74*i} 0)`))
+       +path('M16 152V15H224V20M89 15V26M161 15V26','none',w,3)+rect(9,161,359,3,c)
+       +path('M193 187H372L356 207H217Z',d)+rect(314,151,31,34,w)+rect(309,149,41,5,p)+rect(320,158,17,6,k)
+       +times(6,i=>rect(216+(i%3)*31,164+Math.floor(i/3)*12,29,10,i%2?p:c,1))+times(3,i=>rect(5+35*i,181,33,15,c,2))+rect(3,197,143,4,w)
+       +path('M0 211H380','none',f,2);
+    break;
+  case 'campus':
+    art=base+dot(306,47,26,p)+path('M12 167Q99 113 220 165T375 148V202H12Z',a)
+       +times(3,i=>group(rect(0,0,85,96,c)+path('M-4 0L42 -22L89 0Z',w)+times(9,j=>rect(11+j%3*24,15+Math.floor(j/3)*24,14,17,k,1))+rect(32,74,20,22,d),`translate(${45+i*97} ${i===1?73:96})`))
+       +rect(149,160,71,32,c)+path('M130 105L184 77L239 105Z',p)+times(4,i=>rect(149+i*22,106,7,83,w,1))
+       +times(2,i=>group(rect(0,125,5,71,d)+dot(2,129,20,c)+dot(2,110,16,c),`translate(${22+i*327} 0)`))
+       +times(3,i=>group(dot(0,0,5,p)+rect(-4,6,8,17,w)+path('M-2 22L-5 30M2 22L5 30','none',d,3),`translate(${87+i*106} 171)`))
+       +mark(178,72,12,57,p);
+    break;
+  case 'checkout':
+    art=times(6,i=>times(19,j=>dot(10+j*20,110+Math.sin(j*.52+i*.23)*46+i*10,2.3,i%2?c:p)))
+       +rect(66,22,247,143,d,11)+rect(73,29,233,128,w,6)
+       +path('M171 165H210L218 189H163Z',c)+rect(142,188,95,6,w)
+       +times(4,i=>dot(153+24*i,71,8,['#3979d8','#df453a','#eab42f','#1a9157'][i]))
+       +rect(107,107,165,13,'#e1e9fa',7)+rect(107,107,165,13,k,7).replace('<rect','<rect class="extent"');
+    break;
+  case 'united':
+    art=times(2,i=>group(rect(0,8,5,140,c)+rect(-25,0,56,26,w)+times(10,j=>dot(-18+j%5*10,7+Math.floor(j/5)*11,3,k)),`translate(${50+277*i} 19)`))
+       +rect(23,66,334,132,a)+rect(53,76,274,112,d)+rect(53,76,274,112,'#c03749').replace('<rect','<rect class="extent"')
+       +path('M53 76H327V188H53ZM190 76V188M53 98H98V164H53M327 98H282V164H327','none',w,2)
+       +ring(190,132,27,w)+dot(190,132,3,w)+base;
+    break;
+  case 'london':
+    art=base+times(4,i=>group(path('M0 0H78V154H0Z',i%2?c:w)+path('M-2 0L12 -21H66L80 0Z',d)+rect(8,-30,10,19,d)+times(4,j=>rect(10+(j%2)*37,14+31*Math.floor(j/2),20,22,k,1))
+       +rect(17,89,44,65,d,1)+path(i===2?'M17 89L42 98V164L17 154Z':'M17 89H61V154H17Z',i===2?p:k)
+       +dot(i===2?37:51,126,2,w)+mark(5,150,6,70,p),`translate(${25+i*83} 46)`))
+       +group(rect(0,0,62,34,'#c43333',5)+times(8,i=>rect(5+i%4*14,4+Math.floor(i/4)*13,10,9,w,1))+dot(12,35,6,d)+dot(50,35,6,d),'translate(37 174)');
+    break;
+  case 'walmart':
+    art=rect(18,47,250,124,w,7)+rect(28,57,230,92,a)+rect(28,57,230,92,'#cde3f7',4)
+       +rect(28,57,230,92,k,2).replace('<rect','<rect class="extent"')
+       +times(9,i=>rect(28+i*28.5,124,1.6,25,w))+times(5,i=>`<text x="${29+i*56}" y="164" fill="${k}" font-family="system-ui" text-anchor="middle" font-size="10">${i*20}</text>`)
+       +path('M275 88H326L354 129V174H275Z',p)+path('M287 98H321L340 128H287Z',d)
+       +rect(14,171,346,10,d)+times(4,i=>dot([50,88,250,320][i],181,17,d)+dot([50,88,250,320][i],181,8,c))+base;
+    break;
+  case 'vault':
+    art=group(rect(123,10,231,201,'#ffffff28',20)+rect(130,16,215,188,d,16)+ring(237,110,81,c,8)+ring(237,110,70,f,2)
+       +times(12,i=>group(rect(233,34,8,16,c),`rotate(${30*i} 237 110)`))
+       +times(6,i=>group(rect(233,57,8,56,w),`rotate(${60*i} 237 110)`))
+       +ring(237,110,46,w,6)+dot(237,110,15,p)+dot(237,110,7,k),'translate(55 14) scale(.85)')
+       +times(3,i=>group(rect(0,0,141,86,i===2?c:i===1?p:w,11)+rect(14,16,32,20,'#b3883f',4)+rect(14,58,87,6,k)+rect(14,69,55,3,k),`translate(${4+5*i} ${54+24*i}) scale(.89)`))
+       +mark(360,193,8,160,p);
+    break;
+  }
+  byId('scene').innerHTML=`<svg viewBox="0 0 384 222">${art}</svg>`;
+}
+
+function format(n,difference=false) {
+ const v=Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
+ const sign=n<0?'−':difference&&n>0?'+':'';
+ return sign+({percent:v+(difference?' pp':'%'),points:v+' pts',amount:model.unit.startsWith('$')?'$'+v+model.unit.slice(1):v+' '+model.unit,currency:'£'+v,count:v}[model.format]);
+}
+function update() {
+ const value=model.values[period];
+ byId('figure').textContent=format(value);
+ byId('delta').textContent=period?format(value-model.values[period-1],true)+' vs P'+period:'First period';
+ const r=value/model.max;
+ byId('bar').style.width=r*100+'%';
+ document.querySelectorAll('.meter').forEach(el=>el.style.transform='scaleY('+r+')');
+ document.querySelectorAll('.extent').forEach(el=>{
+  el.style.transformOrigin=el.getAttribute('x')+'px 0';
+  el.style.transform='scaleX('+r+')';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el.style.transition='transform .55s';
+ });
+ Array.from(byId('periods').children).forEach((btn,i)=>{
+  btn.setAttribute('aria-pressed',String(i===period));
+  btn.setAttribute('aria-label','Period '+(i+1)+', '+format(model.values[i]));
+ });
+}
+function display(){
+ model=find();
+ byId('mobile').value=model.key;
+ byId('design').textContent=model.design;
+ byId('topic').textContent=model.decision;
+ byId('roles').textContent=model.roles.join(' · ');
+ for(const field of ['grain','measure','check','warning'])byId(field).textContent=model[field];
+ for(const prop of ['ink','tint'])document.documentElement.style.setProperty('--'+prop,model[prop]);
+ byId('recipe').href=single?'design.md':'references/template-'+model.key+'.md';
+ byId('status').textContent='';
+ byId('fallback').hidden=true;
+ Array.from(byId('list').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(models[i].key===model.key)));
+ draw(model);
+ update();
+}
+models.forEach((m,i)=>{
+ const b=document.createElement('button');
+ const n=document.createElement('span'),txt=document.createElement('span'),sub=document.createElement('small');
+ n.className='number';n.textContent=String(i+1).padStart(2,'0');
+ txt.textContent=m.study;sub.textContent=m.design;txt.append(sub);
+ b.style.setProperty('--tint',m.tint);b.style.setProperty('--ink',m.ink);
+ b.append(n,txt);
+ b.onclick=()=>{location.replace('#'+m.key)};
+ byId('list').append(b);
+ byId('mobile').add(new Option(m.study+' · '+m.design,m.key));
+});
+if(single){
+ byId('layout').style.display='block';
+ byId('layout').style.maxWidth='850px';
+ byId('list').hidden=byId('mobile').hidden=true;
+ byId('title').textContent=model.study;
+ byId('intro').textContent='Design sketch · Select a sample period to test the measure.';
+}
+byId('mobile').onchange=e=>location.replace('#'+e.target.value);
+window.addEventListener('hashchange',display);
+for(let i=0;i<4;i++){
+ const btn=document.createElement('button');
+ btn.textContent='P'+(i+1);
+ btn.onclick=()=>{period=i;update()};
+ byId('periods').append(btn);
+}
+const lightIcon=byId('theme').innerHTML;
+function theme(dark) {
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ byId('theme').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+ byId('theme').innerHTML=dark?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>':lightIcon;
+}
+byId('theme').onclick=()=>theme(document.documentElement.dataset.theme!=='dark');
+theme(matchMedia('(prefers-color-scheme: dark)').matches);
+byId('copy').onclick=async()=>{
+ const prompt='$data-analytics-and-dashboard-design-basics Use the '+model.design+' template ('+model.key+') for [organisation and decision]. Begin with a written stakeholder brief. Adapt the roles from '+model.roles.join(', ')+'. Confirm the time range and the grain of [supplied data]. '+model.check+' '+model.warning+' Exclude the synthetic sketch values from the analysis. Stop after the brief.';
+ try{await navigator.clipboard.writeText(prompt);byId('status').textContent='Brief copied'}
+ catch{const box=byId('fallback');box.value=prompt;box.hidden=false;box.focus();box.select();byId('status').textContent='Select and copy the brief below.'}
+};
+display();
+</script>
+</body>
+</html>

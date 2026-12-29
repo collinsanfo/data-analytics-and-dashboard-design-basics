@@ -1,0 +1,17 @@
+line_id,order_id,week,category,units,returned_14d,returned_30d
+L01,O01,2025-01-06,Apparel,3,2,2
+L02,O01,2025-01-06,Accessories,7,1,1
+L03,O02,2025-01-06,Apparel,2,0,0
+L04,O02,2025-01-06,Accessories,8,0,0
+L05,O03,2025-01-06,Apparel,4,0,0
+L06,O03,2025-01-06,Accessories,6,2,2
+L07,O04,2025-01-06,Apparel,1,0,0
+L08,O04,2025-01-06,Accessories,9,0,0
+L09,O05,2025-01-13,Apparel,6,2,3
+L10,O05,2025-01-13,Accessories,4,0,0
+L11,O06,2025-01-13,Apparel,5,0,2
+L12,O06,2025-01-13,Accessories,5,0,0
+L13,O07,2025-01-13,Apparel,4,0,1
+L14,O07,2025-01-13,Accessories,6,0,0
+L15,O08,2025-01-13,Apparel,5,0,0
+L16,O08,2025-01-13,Accessories,5,2,2

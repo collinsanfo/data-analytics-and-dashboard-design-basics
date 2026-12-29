@@ -1,0 +1,4 @@
+run_id,snapshot_id,metric_id,version,start_inclusive_utc,end_exclusive_utc,slice,unit,control_source_id,control_field,reference_value,observed_value,signed_difference,absolute_tolerance,status,owner,follow_up
+trial_01,demo_01,paid_cents,v1,2025-03-01T00:00:00Z,2025-03-02T00:00:00Z,currency=USD,USD cents,daily_close,paid_cents,6000,9000,3000,0,fail,Store manager,Reject direct join and retest grouped lines
+run_01,demo_01,paid_orders,v1,2025-03-01T00:00:00Z,2025-03-02T00:00:00Z,currency=USD,orders,daily_close,paid_orders,2,2,0,0,pass,Store manager,Check dashboard readback
+run_01,demo_01,paid_cents,v1,2025-03-01T00:00:00Z,2025-03-02T00:00:00Z,currency=USD,USD cents,daily_close,paid_cents,6000,6000,0,0,pass,Store manager,Check dashboard readback

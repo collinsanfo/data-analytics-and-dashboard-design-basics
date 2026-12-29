@@ -1,0 +1,57 @@
+/* Photographic business cards. Use the same cut for the print, bevel and shadow. */
+.sx-deck[data-format=business]{
+ padding-inline:0;--sx-tilt:25deg;
+ --sx-ice:var(--sa-ice,#cfe7ff);--sx-blue:var(--sa-highlight,#72aee8);
+ --sx-corner:var(--sa-corner,var(--sx-base));
+}
+.sx-deck[data-format=business] .sx-roles{gap:clamp(13px,1.58cqw,28px);width:min(99%,1260px)}
+.sx-deck[data-format=business] .sx-choice{height:clamp(112px,min(12.75cqw,23.2svh),202px)}
+.sx-paper-cut>.sx-outline,.sx-ink-cut>.sx-outline{stroke:url(#sx-edge);stroke-width:1.55}
+.sx-deck[data-format=business] .sx-edge-cut path{stroke:url(#sx-edge);stroke-width:2px}
+.sx-deck[data-format=business] .sx-edge-cut:nth-child(1){transform:translateZ(-4px);filter:brightness(.58)}
+.sx-deck[data-format=business] .sx-edge-cut:nth-child(2){transform:translateZ(-2px);filter:brightness(.88)}
+.sx-deck[data-format=business] .sx-edge-cut:nth-child(3){transform:translateZ(0px);filter:brightness(.72)}
+.sx-deck[data-format=business] .sx-edge-cut:nth-child(4){transform:translateZ(2px);filter:brightness(.84)}
+.sx-deck[data-format=business] .sx-edge-cut:nth-child(5){transform:translateZ(4px);filter:brightness(1.05)}
+.sx-business-front,.sx-business-back{
+ display:flex;position:absolute;inset:0;container-type:inline-size;
+ flex-direction:column;justify-content:center;align-items:flex-start;
+ text-align:left;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ transform:translateZ(5px);
+}
+.sx-window{position:absolute;inset:0 0 7.5% 67%;overflow:hidden;clip-path:url(#sx-photo);background:linear-gradient(145deg,#859eb8,#f5f8fc)}
+.sx-window img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;max-width:none;filter:grayscale(1) contrast(1.03)}
+.sx-window:after{content:"";position:absolute;inset:0;background:#0827572b;mix-blend-mode:multiply}
+.sx-business-front b{
+ width:67%;position:relative;text-align:center;color:var(--sx-text);
+ font:735 9.5cqw/1.05 var(--sx-sans);letter-spacing:.122em;text-indent:.122em;
+ text-transform:uppercase;
+}
+.sx-business-front b span{display:block;color:var(--sx-accent);font:560 5.2cqw/1.3 var(--sx-sans);letter-spacing:.2em;margin-top:3.1cqw;text-indent:.2em}
+.sx-choice[data-long] .sx-business-front b{font-size:7.45cqw;letter-spacing:.032em;text-indent:.032em}
+.sx-business-back{transform:rotateY(180deg) translateZ(5px);gap:8%}
+.sx-business-back .sx-ink-cut{transform:scaleX(-1)}
+.sx-business-back small{
+ position:relative;font:italic 730 5.1cqw/1.2 var(--sx-sans);padding:1.45cqw 6.8cqw;letter-spacing:.02em;
+ background:linear-gradient(105deg,#ecf8ff,#cbddea 40%,#fff 60%,#91adcd);color:#08234b;
+ box-shadow:0 1px 5px #01081766;border-radius:0 3px 3px 0;
+}
+.sx-business-back b{position:relative;margin-left:6.8cqw;width:77%;color:#fff;font:620 7.25cqw/1.14 var(--sx-sans);letter-spacing:-.021em;text-shadow:0 1px 5px #000b1d}
+.sx-choice:focus-visible .sx-business-back .sx-outline{stroke:#b8efff;stroke-width:6}
+.sx-launch:not([data-stage]) .sx-choice:is(:hover,:focus-visible) .sx-ink-cut .sx-outline{pointer-events:visiblePainted}
+
+@media(max-width:775px), (max-aspect-ratio:1/1){
+ .sx-deck[data-format=business]{--sx-tilt:20deg}
+ .sx-deck[data-format=business] .sx-roles{gap:14px;width:min(100%,560px)}
+ .sx-deck[data-format=business] .sx-choice{height:clamp(105px,min(31cqw,16svh),176px)}
+}
+@media(min-width:776px) and (max-aspect-ratio:1/1){
+ .sx-deck[data-format=business] .sx-roles{width:min(77%,680px)}
+ .sx-deck[data-format=business] .sx-choice{height:clamp(165px,17svh,228px)}
+}
+@media(max-height:740px) and (max-width:760px){
+ .sx-deck[data-format=business] .sx-choice{height:clamp(93px,16.5svh,124px)}
+}
+@media(forced-colors:active){
+ .sx-business-front b,.sx-business-back b,.sx-business-back small{color:ButtonText;background:ButtonFace}
+}

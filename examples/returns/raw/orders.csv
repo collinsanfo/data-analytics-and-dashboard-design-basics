@@ -1,0 +1,12 @@
+order_id,status,delivered_on
+O01,delivered,2025-01-06
+O02,delivered,2025-01-08
+O03,delivered,2025-01-10
+O04,delivered,2025-01-12
+O05,delivered,2025-01-13
+O06,delivered,2025-01-15
+O07,delivered,2025-01-17
+O08,delivered,2025-01-19
+O09,delivered,2025-01-20
+O10,cancelled,
+O01,delivered,2025-01-06

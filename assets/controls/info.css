@@ -1,0 +1,41 @@
+button.study-info {
+ display:inline-grid;place-items:center;vertical-align:middle;flex:0 0 auto;
+ margin:0;padding:0;width:30px;height:30px;min-width:0;min-height:0;
+ background:transparent;color:inherit;opacity:.82;border:0;border-radius:50%;
+ line-height:1;cursor:pointer;touch-action:manipulation;box-shadow:none;-webkit-tap-highlight-color:transparent;
+}
+button.study-info>svg {width:17px;height:17px;flex:none;display:block;margin:0;color:inherit}
+button.study-info:hover,button.study-info[aria-expanded=true] {opacity:1;background:color-mix(in srgb,currentColor 11%,transparent)}
+button.study-info:focus-visible,.sa-info-top>button:focus-visible {outline:2px solid currentColor;outline-offset:1px}
+@media (pointer:coarse),(max-width:700px) {
+ button.study-info {width:40px;height:40px}
+}
+.sa-info-float {
+ --paper:var(--surface,light-dark(#fff,#13243b));
+ --ink:var(--text,light-dark(#152233,#eff5ff));
+ position:fixed;inset:auto;margin:0;z-index:2147483645;box-sizing:border-box;
+ font:450 14px/1.5 var(--sa-font,var(--font-sans,system-ui,sans-serif));text-align:start;
+ letter-spacing:normal;color:var(--ink);background:var(--paper);padding:0;
+ border:1px solid var(--border,light-dark(#dce4ef,#3c4e65));border-radius:18px;
+ box-shadow:0 12px 42px #04133236,0 2px 6px #04133214;overflow:auto;overscroll-behavior:contain;
+ overflow-wrap:anywhere;outline:none;scrollbar-width:thin;
+}
+.sa-info-float::backdrop {pointer-events:none;background:transparent}
+.sa-info-top {display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;padding:6px 6px 2px 16px;background:var(--paper)}
+.sa-info-top>strong {font-size:14px;line-height:1.28;font-weight:650;letter-spacing:-.015em}
+.sa-info-top>button {
+ display:grid;place-items:center;width:36px;height:36px;flex:none;cursor:pointer;
+ color:inherit;background:transparent;border:none;border-radius:50%;padding:0;
+}
+.sa-info-top>button:hover {background:var(--muted,#8299bf29)}
+.sa-info-copy {padding:0 16px 16px}
+.sa-info-copy :is(p,ul,ol,details) {margin:0 0 .6em}
+.sa-info-copy :last-child {margin-bottom:0}
+.sa-info-copy pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.sa-info-copy summary {cursor:pointer}
+.sa-info-copy details {margin-top:8px}
+.sa-info-copy a {color:var(--accent,inherit);text-decoration:underline}
+@media(prefers-reduced-motion:no-preference) {
+ .sa-info-float:popover-open {animation:sa-info-enter .14s ease-out}
+ @keyframes sa-info-enter {from{opacity:0;transform:translateY(3px)}}
+}

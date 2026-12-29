@@ -1,0 +1,282 @@
+[
+  {
+    "key": "chelsea",
+    "study": "Chelsea",
+    "design": "Stadium puzzle",
+    "category": "Performance",
+    "decision": "Find where a points gap opened and which fixtures merit review.",
+    "grain": "Completed fixture × team",
+    "measure": "Points earned",
+    "unit": "pts",
+    "values": [
+      42,
+      49,
+      46,
+      57
+    ],
+    "max": 90,
+    "roles": [
+      "Board",
+      "Coaching",
+      "Analysts",
+      "Full dashboard"
+    ],
+    "check": "Compare seasons on the same rules. Reconcile results to standings before attributing lost leads.",
+    "warning": "Final outcomes are known but the event order is missing. Restrict conclusions to outcomes.",
+    "ink": "#2555ce",
+    "tint": "#bcdcff",
+    "format": "points"
+  },
+  {
+    "key": "airline",
+    "study": "British Airways",
+    "design": "Flight path",
+    "category": "Service",
+    "decision": "Compare punctuality across a network with uneven route volumes.",
+    "grain": "Route × carrier × reporting period",
+    "measure": "On-time departures",
+    "unit": "%",
+    "values": [
+      73,
+      82,
+      69,
+      87
+    ],
+    "max": 100,
+    "roles": [
+      "Board review",
+      "Operations team",
+      "Route analysts",
+      "Full dashboard"
+    ],
+    "check": "Rebuild scheduled departures from matched, cancelled and unmatched counts. Weight shared routes by exposure.",
+    "warning": "A ranking changes after restricting destinations. Show both populations.",
+    "ink": "#104a85",
+    "tint": "#e8f5ff",
+    "format": "percent"
+  },
+  {
+    "key": "grid",
+    "study": "NESO",
+    "design": "Wind turbine",
+    "category": "Operations",
+    "decision": "Find ramp events that a fixed inspection window misses.",
+    "grain": "Timestamp × system location",
+    "measure": "Peak demand",
+    "unit": "GW",
+    "values": [
+      34,
+      42,
+      38,
+      47
+    ],
+    "max": 60,
+    "roles": [
+      "Executive",
+      "Grid planning",
+      "System analyst",
+      "Full dashboard"
+    ],
+    "check": "Build a complete time grid. Separate the highest level from the largest change between readings.",
+    "warning": "Missing intervals span a peak. Exclude unsupported changes and expose coverage.",
+    "ink": "#006959",
+    "tint": "#adf0db",
+    "format": "amount"
+  },
+  {
+    "key": "terminal",
+    "study": "ADM",
+    "design": "Freight terminal",
+    "category": "Inventory",
+    "decision": "Explain a balance by category before changing procurement.",
+    "grain": "Quarter end × inventory class",
+    "measure": "Inventory value",
+    "unit": "$m",
+    "values": [
+      56,
+      71,
+      63,
+      82
+    ],
+    "max": 100,
+    "roles": [
+      "Finance",
+      "Procurement",
+      "Analysts",
+      "Full dashboard"
+    ],
+    "check": "Sum non-overlapping balance components to the reported total. Compare the same season and flag revisions.",
+    "warning": "Dollar values alone cannot identify physical volume or price effects.",
+    "ink": "#925022",
+    "tint": "#fce0ac",
+    "format": "amount"
+  },
+  {
+    "key": "campus",
+    "study": "Stony Brook",
+    "design": "Growing campus",
+    "category": "Resources",
+    "decision": "Prioritise resources without losing essential low-volume services.",
+    "grain": "Course listing × academic year",
+    "measure": "Registrations",
+    "unit": "seats",
+    "values": [
+      380,
+      510,
+      425,
+      570
+    ],
+    "max": 650,
+    "roles": [
+      "Leadership",
+      "Scheduling",
+      "Analysts",
+      "Full dashboard"
+    ],
+    "check": "Pair stable IDs across adjacent periods. Separate closures and renames from measured declines.",
+    "warning": "A small group may be required for progression. Check protected exceptions.",
+    "ink": "#8b363c",
+    "tint": "#f5dac4",
+    "format": "count"
+  },
+  {
+    "key": "checkout",
+    "study": "Google Merchandise Store",
+    "design": "Rotating device",
+    "category": "Conversion",
+    "decision": "Locate completion losses and distinguish tracking issues.",
+    "grain": "Distinct checkout session",
+    "measure": "Completion",
+    "unit": "%",
+    "values": [
+      39,
+      53,
+      47,
+      63
+    ],
+    "max": 100,
+    "roles": [
+      "Executive",
+      "Product",
+      "Analytics",
+      "Full dashboard"
+    ],
+    "check": "Reconcile five exclusive paths. Compare a purchase after checkout with the strict event sequence.",
+    "warning": "A repeated event may not be a new session. Check event and session totals separately.",
+    "ink": "#21539d",
+    "tint": "#cce6ff",
+    "format": "percent"
+  },
+  {
+    "key": "united",
+    "study": "Manchester United",
+    "design": "Stadium stress test",
+    "category": "Costs",
+    "decision": "Test wage commitments against revenue pressure and revised accounts.",
+    "grain": "Fiscal year × cost definition",
+    "measure": "Wage share",
+    "unit": "%",
+    "values": [
+      49,
+      41,
+      46,
+      37
+    ],
+    "max": 100,
+    "roles": [
+      "Finance director",
+      "Budget manager",
+      "Financial analyst",
+      "Full dashboard"
+    ],
+    "check": "Reconcile components to filed employee costs. Vary wages and revenue independently and recover the baseline.",
+    "warning": "A consolidated ratio does not establish a specific contract’s affordability.",
+    "ink": "#a32537",
+    "tint": "#ffd8ce",
+    "format": "percent"
+  },
+  {
+    "key": "london",
+    "study": "Airbnb London",
+    "design": "Paper doors",
+    "category": "Markets",
+    "decision": "Compare local price gaps under matched samples and missing prices.",
+    "grain": "Listing × collection date",
+    "measure": "Median nightly gap",
+    "unit": "£",
+    "values": [
+      47,
+      64,
+      52,
+      81
+    ],
+    "max": 110,
+    "roles": [
+      "Market director",
+      "Pricing manager",
+      "Market analyst",
+      "Full dashboard"
+    ],
+    "check": "Subtract group medians on the same scope. Check missing-price bounds and minimum counts for each group.",
+    "warning": "Asking prices cannot establish occupancy. Require separate booking evidence.",
+    "ink": "#8c4235",
+    "tint": "#f8e0b8",
+    "format": "currency"
+  },
+  {
+    "key": "walmart",
+    "study": "Walmart",
+    "design": "Inventory truck",
+    "category": "Planning",
+    "decision": "Test seasonal close estimates using only information available at the time.",
+    "grain": "Fiscal quarter × filing vintage",
+    "measure": "Inventory value",
+    "unit": "$bn",
+    "values": [
+      45,
+      64,
+      56,
+      71
+    ],
+    "max": 80,
+    "roles": [
+      "Finance",
+      "Inventory planning",
+      "Inventory analysis",
+      "Annual review"
+    ],
+    "check": "Reconstruct each dated cutoff. Benchmark earlier rules against the first reported close.",
+    "warning": "The current fiscal year may contain a reported quarter and a future annual scenario.",
+    "ink": "#085eae",
+    "tint": "#c9e8ff",
+    "format": "amount"
+  },
+  {
+    "key": "vault",
+    "study": "JPMorgan Chase",
+    "design": "Bank vault",
+    "category": "Funding",
+    "decision": "Separate changes in funding mix from changes within each market.",
+    "grain": "Quarter end × geography × interest status",
+    "measure": "Interest-bearing share",
+    "unit": "%",
+    "values": [
+      61,
+      74,
+      68,
+      82
+    ],
+    "max": 100,
+    "roles": [
+      "Treasurer",
+      "Portfolio manager",
+      "Analyst",
+      "Full dashboard"
+    ],
+    "check": "Reconcile both classifications to one balance. Use average weights for the within and mix decomposition.",
+    "warning": "A higher share may reflect a changed geographic mix. Test a fixed-total scenario.",
+    "ink": "#155747",
+    "tint": "#c6ebd6",
+    "format": "percent"
+  }
+]

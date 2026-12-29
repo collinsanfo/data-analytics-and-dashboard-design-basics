@@ -1,0 +1,21 @@
+/* Independent boarding passes use the same lift, reverse and handoff. */
+.sx-deck[data-format=boarding] .sx-roles{gap:clamp(10px,1.4cqw,26px)}
+.sx-deck[data-format=boarding] .sx-choice :is(.sx-front,.sx-back){
+ padding:3% 6% 20%;gap:7%;
+}
+.sx-deck[data-format=boarding] .sx-choice .sx-front b{
+ transform:scaleY(1.05);line-height:1;
+}
+.sx-deck[data-format=boarding] .sx-choice .sx-back b{
+ transform:none;width:87%;font-size:clamp(14px,min(1.38cqw,2.4svh),22px);
+}
+.sx-stub{
+ position:absolute;bottom:0;left:8%;width:84%;height:25%;display:grid;place-items:center;
+ color:white;font:650 clamp(11px,1cqw,15px)/1.12 var(--sx-sans);
+ text-transform:uppercase;letter-spacing:.11em;
+}
+@media(max-width:775px), (max-aspect-ratio:1/1){
+ .sx-deck[data-format=boarding] .sx-roles{gap:14px}
+ .sx-deck[data-format=boarding] .sx-choice .sx-back b{width:96%;font-size:clamp(12px,min(3.6cqw,1.9svh),19px)}
+ .sx-stub{font-size:clamp(9px,2.45cqw,14px);letter-spacing:.08em}
+}
