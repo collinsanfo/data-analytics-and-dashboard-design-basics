@@ -278,5 +278,117 @@
     "ink": "#155747",
     "tint": "#c6ebd6",
     "format": "percent"
+  },
+  {
+    "key": "cleveland",
+    "study": "Cleveland Clinic",
+    "design": "30-day readmissions",
+    "category": "Hospital quality",
+    "decision": "Choose a service for review by comparing workload, adjusted outcomes and the effect of changing the peer group.",
+    "grain": "Hospital × condition × reporting window",
+    "measure": "Excess readmission ratio",
+    "unit": "ratio",
+    "values": [
+      0.94,
+      1.03,
+      1,
+      1.11
+    ],
+    "max": 1.4,
+    "roles": [
+      "Quality director",
+      "Service manager",
+      "Quality analyst",
+      "Full dashboard"
+    ],
+    "check": "Exclude the focal hospital from its peers. Keep raw rates, modelled rates and published ratios separate. Recheck the ranking across volume bands.",
+    "warning": "Withheld counts remain unknown. A single reporting window cannot establish a trend or a clinical cause.",
+    "ink": "#04243d",
+    "tint": "#76f3de",
+    "format": "ratio",
+    "variants": [
+      {
+        "key": "mesh",
+        "name": "Breathing Mesh",
+        "ink": "#04243d",
+        "tint": "#76f3de"
+      },
+      {
+        "key": "lens",
+        "name": "Peer Lens",
+        "ink": "#102ba5",
+        "tint": "#eeff40"
+      }
+    ]
+  },
+  {
+    "key": "ford",
+    "study": "Ford",
+    "design": "After Dark",
+    "category": "Vehicle recalls",
+    "decision": "Compare the largest recalls by share of potential units and flag earlier repairs for review.",
+    "grain": "Recall campaign ID",
+    "measure": "Largest campaign",
+    "unit": "%",
+    "values": [
+      40,
+      60,
+      35,
+      55
+    ],
+    "max": 100,
+    "roles": [
+      "Quality executive",
+      "Recall coordinator",
+      "Safety analyst",
+      "Full dashboard"
+    ],
+    "check": "Count potential units once per campaign. Recalculate the largest share in each period. Separate exact repair wording from other evidence.",
+    "warning": "Vehicles can appear in several campaigns. A repair signal calls for review and cannot prove a failed repair.",
+    "ink": "#142237",
+    "tint": "#ffb3a5",
+    "format": "percent",
+    "samples": [
+      {
+        "units": [4000, 2200, 1700, 1000, 700, 400],
+        "signals": ["none", "phrase", "none", "none", "none", "none"]
+      },
+      {
+        "units": [9000, 2000, 1600, 1200, 800, 400],
+        "signals": ["none", "phrase", "none", "none", "additional", "none"]
+      },
+      {
+        "units": [7000, 4600, 3200, 2500, 1700, 1000],
+        "signals": ["none", "none", "additional", "phrase", "none", "phrase"]
+      },
+      {
+        "units": [13750, 4000, 3150, 2250, 1250, 600],
+        "signals": ["phrase", "none", "additional", "none", "phrase", "phrase"]
+      }
+    ]
+  },
+  {
+    "key": "ryman",
+    "study": "Ryman",
+    "design": "Poolside to Banquet",
+    "category": "Hospitality",
+    "decision": "Identify which resort changed the combined operating margin as the mix of sales shifted.",
+    "grain": "Resort × reporting period",
+    "measure": "Operating margin",
+    "unit": "%",
+    "values": [20, 24, 20, 26],
+    "max": 100,
+    "roles": ["Portfolio director", "Revenue manager", "Commercial analyst", "Full dashboard"],
+    "check": "Divide total operating income by total revenue. Reconcile each property to the combined result before comparing periods.",
+    "warning": "A simple average gives small and large resorts equal weight. Keep the same properties in both periods.",
+    "ink": "#661e2a",
+    "tint": "#ffdaa0",
+    "format": "percent",
+    "samples": [
+      {"revenue": [100, 60], "income": [25, 7]},
+      {"revenue": [120, 80], "income": [30, 18]},
+      {"revenue": [145, 80], "income": [29, 16]},
+      {"revenue": [200, 50], "income": [44, 21]}
+    ]
   }
 ]

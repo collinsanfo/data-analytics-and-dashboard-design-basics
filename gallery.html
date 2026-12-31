@@ -40,6 +40,11 @@ article{min-width:0;background:var(--sheet);padding:clamp(17px,2.4vw,32px);borde
 #scene .meter{transform-origin:0 0;transition:transform .65s cubic-bezier(.15,.62,.14,1)}
 #scene .turn{transform-origin:189px 80px;animation:rotate 16s infinite linear}
 #scene .float{animation:float 4s ease-in-out infinite}
+#scene .breath{transform-origin:190px 60px;animation:breathe 5.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.045,1.055)}}
+#variants{display:flex;gap:4px;padding:4px;width:max-content;max-width:100%;margin:0 0 15px;border:1px solid var(--stroke);border-radius:18px}
+#variants button{padding:7px clamp(7px,1vw,15px);border:0;line-height:1.15;font-size:clamp(13px,1.5vw,16px)}
+#variants button[aria-pressed=true]{color:white;background:var(--ink)}
 @keyframes rotate{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-5px)}}
 .scale{height:5px;max-width:180px;border-radius:4px;background:#ffffff33;margin-top:17px}
 #bar{display:block;height:100%;border-radius:4px;background:var(--tint);transition:width .6s}
@@ -62,6 +67,30 @@ article{min-width:0;background:var(--sheet);padding:clamp(17px,2.4vw,32px);borde
 @media(max-width:940px){#layout{grid-template-columns:235px minmax(0,1fr);gap:10px}nav button{font-size:14px}#detail{grid-template-columns:1fr;gap:12px}}
 @media(max-width:760px){#layout{display:block}nav{display:none}#mobile{display:block;margin:0 0 12px}main>p{font-size:14px;margin:6px 0 13px}#topic{font-size:15px;margin-bottom:14px}#stage{grid-template-columns:1fr;padding:16px}#scene{max-width:330px;width:100%;margin:0 auto}#figure{font-size:43px}#stage .scale{display:none}#stage>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}#figure{grid-column:2;grid-row:1/3}#delta{font-size:12px}#measure{font-size:14px}#periods{gap:1px}#periods button{min-width:45px}#periods,.choices{justify-content:space-between}.choices{gap:9px}.sample{font-size:12px}.actions{gap:6px}.action,#copy{font-size:14px;padding:10px 12px}}
 @media(max-width:400px){.choices{justify-content:center}#figure{font-size:33px}#measure{font-size:13px}.actions>*{width:100%;text-align:center}}
+#fordView{display:flex;gap:3px;padding:3px;width:max-content;max-width:100%;margin-bottom:13px;border:1px solid var(--stroke);border-radius:18px}
+#fordView button{border:0;font-size:clamp(12px,1.35vw,15px);padding:4px clamp(4px,1vw,14px);white-space:nowrap}
+#fordView button[aria-pressed=true]{color:white;background:var(--ink)}
+#stage.ford{background:radial-gradient(ellipse at 70% 85%,#96242070,transparent 37%),linear-gradient(145deg,#293852,#0f1625 42%,#080d17)}
+#stage.ford #delta{max-width:22em;text-wrap:balance}
+#fordKey{font-size:14px;color:var(--muted);margin:10px 0 0}
+.lampFill{transform-origin:0 30px;transition:transform .65s cubic-bezier(.15,.62,.14,1)}
+.lampTrace{transition:opacity .55s}
+.drizzle{animation:drizzle .9s linear infinite}
+@keyframes drizzle{0%{opacity:0}20%,80%{opacity:1}to{opacity:0;transform:translate(-14px,49px)}}
+@media(max-width:760px){#fordView{width:100%}#fordView button{flex:auto}#stage.ford #scene{margin-top:11px}}
+#resorts{display:flex;width:max-content;max-width:100%;margin-bottom:13px;border:1px solid var(--stroke);border-radius:18px;padding:3px;gap:3px}
+#resorts button{font-size:clamp(12px,1.3vw,15px);border:0;padding:4px clamp(6px,1vw,14px)}
+#resorts [aria-pressed=true]{color:white;background:var(--ink)}
+#stage.ryman{background:radial-gradient(ellipse at 68% 47%,#138385,transparent 58%),linear-gradient(130deg,#063847,#067375)}
+#stage.ryman #delta{margin-top:4px;color:#dcfffa}
+#stage.ryman .banquet,:root[data-theme=dark] #stage.ryman .pool{display:none}
+:root[data-theme=dark] #stage.ryman .banquet{display:block}
+:root[data-theme=dark] #stage.ryman{background:radial-gradient(ellipse at 74% 60%,#a03033,transparent 65%),linear-gradient(130deg,#390915,#671421)}
+:root[data-theme=dark] #stage.ryman #delta{color:#ffdaa0}
+.marginArc{transition:stroke-dasharray .6s cubic-bezier(.15,.62,.14,1)}
+.swell{animation:swell 5s ease-in-out infinite alternate}
+@keyframes swell{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+@media(max-width:760px){#resorts{width:100%}#resorts button{flex:auto}#stage.ryman #scene{margin-top:12px}#stage.ryman #delta{grid-column:1/-1;margin:0}#stage.ryman #figure{grid-row:1}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -71,13 +100,20 @@ article{min-width:0;background:var(--sheet);padding:clamp(17px,2.4vw,32px);borde
 <h1 id="title">Choose a dashboard</h1>
 <button id="theme" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></button>
 </header>
-<p id="intro">Ten design sketches. Select a study and change the sample period.</p>
+<p id="intro">Thirteen studies. Select a dashboard and change the sample.</p>
 <div id="layout">
 <nav id="list" aria-label="Dashboard templates"></nav>
 <select id="mobile" aria-label="Choose a template"></select>
 <article>
 <h2 id="design"></h2>
 <p id="topic"></p>
+<div id="variants" role="group" aria-label="Visual treatment" hidden></div>
+<div id="fordView" role="group" aria-label="Recall comparison" hidden>
+<button value="1">Top 1</button><button value="2">Top 2</button><button value="3">Top 3</button><button value="0">Review</button>
+</div>
+<div id="resorts" role="group" aria-label="Resort comparison" hidden>
+<button value="0">Both resorts</button><button value="1">Dunes</button><button value="2">Lagoon</button>
+</div>
 <div id="stage">
 <div aria-live="polite" aria-atomic="true">
 <div id="measure"></div><div id="figure"></div><div id="delta"></div>
@@ -85,7 +121,8 @@ article{min-width:0;background:var(--sheet);padding:clamp(17px,2.4vw,32px);borde
 </div>
 <div id="scene" aria-hidden="true"></div>
 </div>
-<div class="choices"><div id="periods" role="group" aria-label="Sample period"></div><span class="sample">Synthetic data · Four periods</span></div>
+<p id="fordKey" hidden></p>
+<div class="choices"><div id="periods" role="group" aria-label="Sample period"></div><span id="sample" class="sample">Synthetic data · Four periods</span></div>
 <div id="detail">
 <div><strong>One row per</strong><p id="grain"></p><strong id="why">Views</strong><p id="roles"></p></div>
 <div><strong>First check</strong><p id="check"></p><p id="warning"></p></div>
@@ -379,6 +416,118 @@ article{min-width:0;background:var(--sheet);padding:clamp(17px,2.4vw,32px);borde
     "ink": "#155747",
     "tint": "#c6ebd6",
     "format": "percent"
+  },
+  {
+    "key": "cleveland",
+    "study": "Cleveland Clinic",
+    "design": "30-day readmissions",
+    "category": "Hospital quality",
+    "decision": "Choose a service for review by comparing workload, adjusted outcomes and the effect of changing the peer group.",
+    "grain": "Hospital × condition × reporting window",
+    "measure": "Excess readmission ratio",
+    "unit": "ratio",
+    "values": [
+      0.94,
+      1.03,
+      1,
+      1.11
+    ],
+    "max": 1.4,
+    "roles": [
+      "Quality director",
+      "Service manager",
+      "Quality analyst",
+      "Full dashboard"
+    ],
+    "check": "Exclude the focal hospital from its peers. Keep raw rates, modelled rates and published ratios separate. Recheck the ranking across volume bands.",
+    "warning": "Withheld counts remain unknown. A single reporting window cannot establish a trend or a clinical cause.",
+    "ink": "#04243d",
+    "tint": "#76f3de",
+    "format": "ratio",
+    "variants": [
+      {
+        "key": "mesh",
+        "name": "Breathing Mesh",
+        "ink": "#04243d",
+        "tint": "#76f3de"
+      },
+      {
+        "key": "lens",
+        "name": "Peer Lens",
+        "ink": "#102ba5",
+        "tint": "#eeff40"
+      }
+    ]
+  },
+  {
+    "key": "ford",
+    "study": "Ford",
+    "design": "After Dark",
+    "category": "Vehicle recalls",
+    "decision": "Compare the largest recalls by share of potential units and flag earlier repairs for review.",
+    "grain": "Recall campaign ID",
+    "measure": "Largest campaign",
+    "unit": "%",
+    "values": [
+      40,
+      60,
+      35,
+      55
+    ],
+    "max": 100,
+    "roles": [
+      "Quality executive",
+      "Recall coordinator",
+      "Safety analyst",
+      "Full dashboard"
+    ],
+    "check": "Count potential units once per campaign. Recalculate the largest share in each period. Separate exact repair wording from other evidence.",
+    "warning": "Vehicles can appear in several campaigns. A repair signal calls for review and cannot prove a failed repair.",
+    "ink": "#142237",
+    "tint": "#ffb3a5",
+    "format": "percent",
+    "samples": [
+      {
+        "units": [4000, 2200, 1700, 1000, 700, 400],
+        "signals": ["none", "phrase", "none", "none", "none", "none"]
+      },
+      {
+        "units": [9000, 2000, 1600, 1200, 800, 400],
+        "signals": ["none", "phrase", "none", "none", "additional", "none"]
+      },
+      {
+        "units": [7000, 4600, 3200, 2500, 1700, 1000],
+        "signals": ["none", "none", "additional", "phrase", "none", "phrase"]
+      },
+      {
+        "units": [13750, 4000, 3150, 2250, 1250, 600],
+        "signals": ["phrase", "none", "additional", "none", "phrase", "phrase"]
+      }
+    ]
+  },
+  {
+    "key": "ryman",
+    "study": "Ryman",
+    "design": "Poolside to Banquet",
+    "category": "Hospitality",
+    "decision": "Identify which resort changed the combined operating margin as the mix of sales shifted.",
+    "grain": "Resort × reporting period",
+    "measure": "Operating margin",
+    "unit": "%",
+    "values": [20, 24, 20, 26],
+    "max": 100,
+    "roles": ["Portfolio director", "Revenue manager", "Commercial analyst", "Full dashboard"],
+    "check": "Divide total operating income by total revenue. Reconcile each property to the combined result before comparing periods.",
+    "warning": "A simple average gives small and large resorts equal weight. Keep the same properties in both periods.",
+    "ink": "#661e2a",
+    "tint": "#ffdaa0",
+    "format": "percent",
+    "samples": [
+      {"revenue": [100, 60], "income": [25, 7]},
+      {"revenue": [120, 80], "income": [30, 18]},
+      {"revenue": [145, 80], "income": [29, 16]},
+      {"revenue": [200, 50], "income": [44, 21]}
+    ]
   }
 ]
 </script>
@@ -387,7 +536,8 @@ article{min-width:0;background:var(--sheet);padding:clamp(17px,2.4vw,32px);borde
 const byId=id=>document.getElementById(id);
 const models=JSON.parse(byId('templates').textContent);
 const single=models.length===1;
-const find=()=>models.find(m=>m.key===location.hash.slice(1))||models[0];
+const find=()=>models.find(m=>m.key===location.hash.slice(1).split('/')[0])||models[0];
+const treatment=m=>m.variants?.find(v=>v.key===(location.hash.split('/')[1]||document.documentElement.dataset.initial))||m.variants?.[0];
 let model=find(),period=3;
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const rect=(x,y,w,h,fill,round=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${round}" fill="${fill}"/>`;
@@ -395,12 +545,176 @@ const dot=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
 const path=(d,fill,stroke="none",width=1)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const group=(children,transform='',cls='')=>`<g transform="${transform}" class="${cls}">${children}</g>`;
 const ring=(x,y,r,col,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+function clinicScene(key,tint) {
+ const grad=(id,colors)=>`<linearGradient id="${id}" x1="0" x2="1" y1="0" y2="0.5">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ const guide=rect(48,210,280,4,'#ffffff3d',2)+rect(48,210,280,4,tint,2).replace('<rect','<rect class="extent"')
+    +path(`M${48+280/model.max} 206v12`,'none','#fff',2)
+    +`<text x="35" y="218" fill="white" text-anchor="end" font-size="16">0</text><text x="339" y="218" fill="white" font-size="16">${model.max}</text>`;
+ if(key==='mesh'){
+   const edge='M181 54 C171 5 146 5 120 22 C77 50 53 130 63 178 C71 212 99 173 148 170 Q182 168 183 122Z';
+   const shell=path(edge,'#2fd9e419','url(#silk)',1.55)
+      +'<clipPath id="boundary">'+path(edge,'#fff')+'</clipPath>'
+      +'<g clip-path="url(#boundary)">'+times(22,i=>path(`M${16+i*9} 13 q${94-i*6} 58 -10 176`,'none','#85eeff72',.7))
+      +times(27,i=>path(`M50 ${i*8} q65 -49 138 1`,'none','#73d4f877',.65))
+      +times(260,i=>dot(60+i*37%124,15+(i*59%167),.55+(i%6)/10,i%4?'#a1fff799':'#fff'))+'</g>'
+      +path('M190 42 C179 85 138 53 102 131 M145 81 Q151 57 133 40 M126 97 Q110 84 91 103 M121 105 Q137 110 133 146 M153 75 Q158 105 170 113','none','url(#silk)',3)
+      +path('M134 144l-15 17 M130 120l16 8 M137 46l14 -9 M130 92l-26 -34 M102 131l-18 17 M112 90l-23 -7 M158 96l-7 11 M108 119l-17 1 M124 90l7 -20','none','#a0fdf7',1.25);
+   const mirror=shell.replace(/<clipPath.*?<\/clipPath>/,'');
+   return grad('silk',['#58affa','#76f3de','#f4ffff'])+group(shell+group(mirror,'translate(380 0) scale(-1 1)'),'','breath')+rect(184,2,12,43,'url(#silk)',5)+times(9,i=>rect(182,4+i*4.4,16,1.7,'#c7ffff',1))+guide;
+ }
+ const pins=times(9,j=>times(15,i=>{
+   const x=(i-7)*24,y=(j-4)*20;
+   const centre=x*x+y*y<1900,focus=!x&&!y,h=focus?42:centre?22:14;
+   const color=focus?tint:centre?'#eff4ff':'#476eff';
+   return group(dot(4,4,8,'#080e6f80')+rect(-8,-h,16,h+4,focus?'#9ca919':centre?'url(#pearl)':'url(#indigo)',4)
+     +`<ellipse cy="${-h}" rx="8" ry="5" fill="${color}"/>`+dot(-3,-h-2,1.8,'#ffffffd0'),`translate(${190+x} ${118+y})`);
+ }));
+ return grad('indigo',['#334fe3','#1f36c8','#152095'])+grad('pearl',['#fff','#c8d7ff','#818fbf'])
+    +grad('rim',['#739fff','#fff','#68edfc','#f2d3ff','#81adff','#fff'])
+    +pins+group(dot(190,100,86,'#abf0ff14')+ring(190,100,87,'url(#rim)',5)
+    +ring(190,100,82,'#e1faffaf',1)+path('M114 87 A79 79 0 0 1 199 24 Q151 43 114 87','#ffffff70')
+    +path('M260 127 Q242 164 206 174','none','#f8fcffcc',3),'','float')+guide;
+}
+// The same six rear lights show a share by fill height or one filing per lamp.
+let fordMode=1;
+function fordScene(){
+ const paint=(id,colors,vertical=true)=>'<linearGradient id="'+id+'" x2="'+(vertical?0:1)+'" y2="'+(vertical?1:0)+'">'+
+   colors.map((v,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+v+'"/>').join('')+'</linearGradient>';
+ const mirror=(s)=>s+group(s,'translate(384 0) scale(-1 1)');
+ const metal='url(#graphite)',steel='url(#steel)',dark='#050912';
+ const defs='<defs>'+paint('graphite',['#b7c5d8','#62748c','#243046','#101626','#090d15','#303c52','#0b0f17'])
+   +paint('glass',['#718199','#2e3953','#151f33','#080e1a'])
+   +paint('steel',['#354359','#c4d2ec','#475169','#dae4ff','#49556b'],false)
+   +paint('scarlet',['#fd4638','#fff3bf','#ff2713','#990000'],false)
+   +paint('honey',['#f98117','#fff5c3','#ffab33','#ce5a08'],false)
+   +paint('rainMist',['#f23c2e99','#fa231100'])+paint('amberMist',['#ffa234aa','#fa9f1100'])
+   +'<filter id="rearGlow" x="-120%" width="340%" y="-85%" height="270%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>';
+ const arches=mirror(times(3,i=>path('M'+(7+i*37)+' 150V'+(54+16*i)+'L'+(53+i*31)+' '+(9+15*i)+'H193','none','#acc5ed27',1.5)
+   +path('M'+(9+i*37)+' '+(51+16*i)+'l34 -34','none','#f8fbffad',2.4)));
+ const rain=times(3,k=>'<g class="drizzle" style="animation-delay:-'+k*.3+'s">'+times(31,j=>{
+   const i=j*3+k;
+   return path('M'+(i*53%382)+' '+(i*23%172-38)+'l-1.6 '+(i%4+3),'none',i%4?'#d9ebff52':'#fff9',.7);
+ })+'</g>');
+ const ground='<ellipse cx="192" cy="175" rx="162" ry="12" fill="#030610c9"/>'+
+   mirror(path('M0 217L128 146M28 220L144 147','none','#9cadc946',2))+
+   times(6,i=>group(path('M'+(69+(i<3?i:5-i)*21)+' 176l-23 42h19l14 -42Z','inherit'),
+     i<3?'':'translate(384 0) scale(-1 1)','lampTrace'));
+ const tail=mirror(rect(50,125,43,53,'#03060a',8)+
+   path('M193 35Q141 34 119 39Q109 42 79 76L57 83Q42 91 40 122L43 149L54 164H193Z',metal)+
+   path('M192 39Q137 39 121 43Q109 50 91 75H193Z','url(#glass)')+
+   path('M191 36Q130 35 116 41L82 76','none','#ebf5ff',1.2)+
+   path('M122 44L97 73H111L139 42Z','#9fb4de24')+
+   path('M35 72L191 76V83L65 79L48 76Z',dark)+path('M36 72L192 74','none','#d2ddf2',1.1))+
+   path('M47 93Q52 84 70 84H314Q332 84 337 93L331 121Q323 127 302 127H82Q61 127 53 121Z','#060910',steel,1.3)+
+   rect(156,74,72,2.4,'#ff553a')+rect(162,74,60,1,'#ffdad0')+
+   path('M41 128L126 134L144 143H240L258 134L343 128L335 158L315 165H69L49 158Z',metal)+
+   path('M48 143L106 150L124 160H260L278 150L336 143L317 165H67Z','#060911')+
+   mirror(path('M50 133L89 136','none','#ff392c',2.2)+
+    ring(72,155,6.6,steel,2)+ring(88,156,6.6,steel,2)+
+    path('M113 159L106 150L118 154L133 164','none','#516079',1.1))+
+   rect(155,132,74,21,dark,5)+rect(162,133,60,16,'#a4b2c7',2)+
+   dot(192,104,11,'#17202b')+ring(192,104,10,steel)+
+   path('M186 107l6 -7 6 7','none','#dde8f8',1.8);
+ const lamps=times(6,i=>{
+   const j=i<3?i:5-i;
+   const x=65+j*23;
+   const mount=rect(0,0,14,30,'#361920',2)+rect(2,1,10,28,'#695769',1)+
+     '<g class="lampFill"><g filter="url(#rearGlow)">'+rect(-1,0,16,30,'currentColor',2)+'</g>'+
+     rect(0,0,14,30,'var(--tube)',2)+rect(4,0,2,30,'#fff6d2cc',1)+'</g>';
+   return group(group(mount,'translate('+x+' 90) skewX(-11)'),i<3?'':'translate(384 0) scale(-1 1)');
+ });
+ const ripples=times(37,i=>path('M'+(i*67%365)+' '+(182+i*71%34)+'h'+(3+i%15),'none',i%3?'#95bbd355':'#ffb9ad99',.7));
+ return defs+arches+ground+rain+tail+lamps+ripples;
+}
+function fordSample(i){
+ const {units,signals}=model.samples[i];
+ const total=a=>a.reduce((n,k)=>n+k,0);
+ const selected=total(units.slice(0,fordMode)),all=total(units);
+ const flagged=signals.filter(x=>x==='phrase').length,more=signals.filter(x=>x==='additional').length;
+ const count=flagged+more,share=selected/all;
+ const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+ return {
+   figure:fordMode?fmt(100*share)+'%':count+' of '+signals.length,
+   label:fordMode?(fordMode===1?'Largest campaign':'Top '+fordMode+' campaigns'):'Campaigns for review',
+   detail:fordMode?fmt(selected)+' of '+fmt(all)+' potential units':flagged+' exact · '+more+' additional',
+   signals,share,remainder:fmt(all-selected)
+ };
+}
+function fordUpdate(){
+ const sample=fordSample(period);
+ byId('figure').textContent=sample.figure;
+ byId('measure').textContent=sample.label;
+ byId('delta').textContent=sample.detail;
+ byId('bar').parentElement.hidden=true;
+ byId('fordKey').textContent=fordMode?'Lamp height shows the share. The remaining campaigns cover '+sample.remainder+' potential units.':'One lamp per filing. Red marks “repaired incorrectly”. Amber marks other repair evidence.';
+ const traces=document.querySelectorAll('.lampTrace');
+ document.querySelectorAll('.lampFill').forEach((lamp,i)=>{
+   const signal=sample.signals[i],amber=!fordMode&&signal==='additional';
+   lamp.style.transform='scaleY('+(fordMode?sample.share:signal==='none'?0:1)+')';
+   lamp.style.color=amber?'#ffb833':'#ff1008';
+   lamp.style.setProperty('--tube',amber?'url(#honey)':'url(#scarlet)');
+   traces[i].style.fill=amber?'url(#amberMist)':'url(#rainMist)';
+   traces[i].style.opacity=fordMode ? Math.min(1,.35+sample.share) : signal==='none'?0:1;
+ });
+ Array.from(byId('fordView').children).forEach(b=>b.setAttribute('aria-pressed',String(+b.value===fordMode)));
+}
+let resortScope=0;
+function resortScene(){
+ const grad=(id,colors)=>`<linearGradient id="${id}" x2="1" y2=".17">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ const defs='<defs>'+grad('metal',['#845331','#ffe3aa','#fff6e3','#b97a3a','#ffe8b7'])+
+   grad('plate',['#f8ddc0','#fffaed','#f6d5aa'])+
+   grad('seat',['#a96330','#ffcf85','#ffdc9c','#de905c'])+
+   grad('foam',['#a2e8e4','#dcfff7','#8cd5cd'])+'</defs>';
+ const arc=(color)=>`<circle class="marginArc" cx="192" cy="111" r="85" transform="rotate(-90 192 111)" pathLength="100" stroke="${color}" fill="none" stroke-width="24" stroke-dasharray="0 100"/>`;
+ const change=(col)=>`<text class="marginTrend" x="192" y="119" font-family="system-ui" text-anchor="middle" fill="${col}" font-weight="650" font-size="24"></text><text class="marginPeriod" x="192" y="141" font-family="system-ui" text-anchor="middle" fill="${col}" font-size="15"></text>`;
+ const gold='url(#metal)',tile='#fff0cc';
+ const shade=dot(198,118,102,'#21000c56')+dot(196,115,102,'#21000c36');
+ const silver=path('M42 25v47Q42 83 52 86L48 188Q53 201 59 188L55 86Q65 83 65 72V25L62 65H59L58 25L55 65H52L50 25L47 65H45Z',gold,tile,.8)+
+   path('M337 24Q314 39 320 117H329L326 187Q331 202 337 188Z',gold,tile,.8);
+ const linen=path('M0 164Q31 192 98 210L0 222Z','url(#plate)')+path('M0 193Q31 188 98 210L0 218Z',gold);
+ const dinner=group(linen+silver+shade+dot(192,111,102,gold)+dot(192,111,99,'#8a2737')+ring(192,111,85,'#ab3a47',24)+
+   arc('#f8c56d')+dot(192,111,72,gold)+dot(192,111,68,'url(#plate)')+ring(192,111,65,'#d7ad79',1)+change('#6a1a22'),'','banquet');
+ const waves=times(18,j=>path(`M8 ${7+j*12}q13 -6 26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0`,'none',j%3?'#b9fff74d':'#ffffff77',1.9));
+ const deck=rect(309,0,75,222,'url(#seat)',1)+times(12,j=>path(`M309 ${j*19}h75`,'none','#a2592190',1.4))+rect(306,0,4,222,tile,0);
+ const seat=group(rect(1,2,34,72,'#442e265f',8)+rect(0,0,32,70,'#fff5ce',6)+rect(3,3,26,64,'#008d90',5)+times(4,i=>rect(5,12+i*14,22,6,tile,1)),'translate(335 119) rotate(13 17 36)');
+ const canopy=group(dot(5,6,36,'#502d2647')+times(8,i=>group(path('M0 0L-14 -34H14Z',i%2?'#fff5dd':'#e86d4f'),`rotate(${45*i})`))+dot(0,0,4,'#ffb953'),'translate(343 54)');
+ const ladder=path('M9 85H76Q83 85 83 94M9 130H76Q83 130 83 139M56 85V130M35 85V130','none','#fff7de',5);
+ const pool=group(group(waves,'','swell')+deck+seat+canopy+ladder+
+  group(dot(197,119,100,'#01374b77')+dot(192,111,100,'url(#foam)')+ring(192,111,85,'#018388',24)+arc('#ffdb85')+
+    dot(192,111,71,'#034754')+ring(192,111,68,'#60bbb5',1)+change('#fffae7'),'','float'),'','pool');
+ return defs+pool+dinner;
+}
+function resortSample(i){
+ const row=model.samples[i];
+ const field=k=>resortScope?row[k][resortScope-1]:row[k][0]+row[k][1];
+ const income=field('income'),revenue=field('revenue');
+ return {income,revenue,rate:100*income/revenue};
+}
+function resortUpdate(){
+ const {income,revenue,rate}=resortSample(period);
+ byId('figure').textContent=format(rate);
+ byId('delta').textContent=`$${income}m income · $${revenue}m revenue`;
+ byId('bar').parentElement.hidden=true;
+ document.querySelectorAll('.marginArc').forEach(el=>el.style.strokeDasharray=rate+' '+(100-rate));
+ document.querySelectorAll('.marginTrend').forEach(el=>el.textContent=period?format(rate-resortSample(period-1).rate,true):'P1');
+ document.querySelectorAll('.marginPeriod').forEach(el=>el.textContent=period?'vs P'+period:'Base period');
+ Array.from(byId('resorts').children).forEach(b=>b.setAttribute('aria-pressed',String(+b.value===resortScope)));
+}
 function draw(m){
   const c=m.tint,k=m.ink,w='#fff',p='#ffd275',d='#142f42',a='#ffffff35',f='#ffffff70';
   const base=path('M18 202H370','none',f,1.4);
   const mark=(x,y,width,height,fill)=>group(rect(0,-height,width,height,fill,1),`translate(${x} ${y})`,'fillHost').replace('<rect','<rect class="meter"');
   let art='';
   switch(m.key){
+  case 'ryman':
+    art=resortScene();
+    break;
+  case 'ford':
+    art=fordScene();
+    break;
+  case 'cleveland':
+    art=clinicScene(treatment(m).key,treatment(m).tint);
+    break;
   case 'chelsea':
     art=path('M23 77L70 36H303L355 77L330 175H49Z',a,f,1.4)
       +times(3,i=>path(`M${38+i*8} ${83+i*20}L79 ${52+i*17}H296L${340-i*8} ${83+i*20}`,'none',f,5))
@@ -479,15 +793,19 @@ function draw(m){
 }
 
 function format(n,difference=false) {
+ if(model.format==='ratio')return (difference&&n>0?'+':'')+n.toFixed(2).replace('-','−');
  const v=Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
  const sign=n<0?'−':difference&&n>0?'+':'';
  return sign+({percent:v+(difference?' pp':'%'),points:v+' pts',amount:model.unit.startsWith('$')?'$'+v+model.unit.slice(1):v+' '+model.unit,currency:'£'+v,count:v}[model.format]);
 }
 function update() {
  const value=model.values[period];
+ const ford=model.key==='ford';
  byId('figure').textContent=format(value);
- byId('delta').textContent=period?format(value-model.values[period-1],true)+' vs P'+period:'First period';
+ const cohort=model.format==='ratio';
+ byId('delta').textContent=cohort?(value===1?'At expected level':format(value-1,true)+' vs 1.00'):period?format(value-model.values[period-1],true)+' vs P'+period:'First period';
  const r=value/model.max;
+ byId('bar').parentElement.hidden=cohort;
  byId('bar').style.width=r*100+'%';
  document.querySelectorAll('.meter').forEach(el=>el.style.transform='scaleY('+r+')');
  document.querySelectorAll('.extent').forEach(el=>{
@@ -495,19 +813,40 @@ function update() {
   el.style.transform='scaleX('+r+')';
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el.style.transition='transform .55s';
  });
+ if(ford)fordUpdate();
+ if(model.key==='ryman')resortUpdate();
  Array.from(byId('periods').children).forEach((btn,i)=>{
   btn.setAttribute('aria-pressed',String(i===period));
-  btn.setAttribute('aria-label','Period '+(i+1)+', '+format(model.values[i]));
+  btn.textContent=cohort?'ABCD'[i]:'P'+(i+1);
+  const label=ford?fordSample(i).figure:format(model.key==='ryman'?resortSample(i).rate:model.values[i]);
+  btn.setAttribute('aria-label',(cohort?'Cohort '+'ABCD'[i]:'Period '+(i+1))+', '+label);
  });
 }
 function display(){
  model=find();
+ const ford=model.key==='ford';
+ byId('stage').classList.toggle('ford',ford);
+ byId('stage').classList.toggle('ryman',model.key==='ryman');
+ byId('resorts').hidden=model.key!=='ryman';
+ byId('fordKey').hidden=byId('fordView').hidden=!ford;
  byId('mobile').value=model.key;
  byId('design').textContent=model.design;
  byId('topic').textContent=model.decision;
  byId('roles').textContent=model.roles.join(' · ');
  for(const field of ['grain','measure','check','warning'])byId(field).textContent=model[field];
- for(const prop of ['ink','tint'])document.documentElement.style.setProperty('--'+prop,model[prop]);
+ const variant=treatment(model),switcher=byId('variants');
+ for(const prop of ['ink','tint'])document.documentElement.style.setProperty('--'+prop,(variant||model)[prop]);
+ switcher.hidden=!variant;
+ switcher.replaceChildren(...(model.variants||[]).map(v=>{
+   const b=document.createElement('button');
+   b.textContent=v.name;
+   b.setAttribute('aria-pressed',String(v===variant));
+   b.onclick=()=>location.replace('#'+model.key+'/'+v.key);
+   return b;
+ }));
+ byId('sample').textContent=variant?'Synthetic data · Four cohorts':ford?'Synthetic data · Six campaigns per period':'Synthetic data · Four periods';
+ if(model.key==='ryman')byId('sample').textContent='Synthetic data · Two resorts';
+ byId('periods').setAttribute('aria-label',variant?'Sample cohort':'Sample period');
  byId('recipe').href=single?'design.md':'references/template-'+model.key+'.md';
  byId('status').textContent='';
  byId('fallback').hidden=true;
@@ -531,10 +870,16 @@ if(single){
  byId('layout').style.maxWidth='850px';
  byId('list').hidden=byId('mobile').hidden=true;
  byId('title').textContent=model.study;
- byId('intro').textContent='Design sketch · Select a sample period to test the measure.';
+ byId('intro').textContent='Design sketch · Select a sample to test the measure.';
 }
+for(const button of byId('fordView').children)button.onclick=()=>{fordMode=+button.value;update()};
+for(const button of byId('resorts').children)button.onclick=()=>{resortScope=+button.value;update()};
 byId('mobile').onchange=e=>location.replace('#'+e.target.value);
-window.addEventListener('hashchange',display);
+window.addEventListener('hashchange',()=>{
+ const refocus=byId('variants').contains(document.activeElement);
+ display();
+ if(refocus)byId('variants').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+});
 for(let i=0;i<4;i++){
  const btn=document.createElement('button');
  btn.textContent='P'+(i+1);
@@ -550,7 +895,7 @@ function theme(dark) {
 byId('theme').onclick=()=>theme(document.documentElement.dataset.theme!=='dark');
 theme(matchMedia('(prefers-color-scheme: dark)').matches);
 byId('copy').onclick=async()=>{
- const prompt='$data-analytics-and-dashboard-design-basics Use the '+model.design+' template ('+model.key+') for [organisation and decision]. Begin with a written stakeholder brief. Adapt the roles from '+model.roles.join(', ')+'. Confirm the time range and the grain of [supplied data]. '+model.check+' '+model.warning+' Exclude the synthetic sketch values from the analysis. Stop after the brief.';
+ const prompt='$data-analytics-and-dashboard-design-basics Use the '+model.design+' template ('+model.key+(treatment(model)?' / '+treatment(model).name:'')+') for [organisation and decision]. Begin with a written stakeholder brief. Adapt the roles from '+model.roles.join(', ')+'. Confirm the time range and the grain of [supplied data]. '+model.check+' '+model.warning+' Exclude the synthetic sketch values from the analysis. Stop after the brief.';
  try{await navigator.clipboard.writeText(prompt);byId('status').textContent='Brief copied'}
  catch{const box=byId('fallback');box.value=prompt;box.hidden=false;box.focus();box.select();byId('status').textContent='Select and copy the brief below.'}
 };

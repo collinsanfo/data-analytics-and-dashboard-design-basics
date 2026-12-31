@@ -12,6 +12,8 @@ A release answers three questions. Can the intended reader make the decision? Ca
 
 ## Define acceptance
 
+Use the [Ford verification walkthrough](ford-verification.md) for a worked release. Distinguish extraction checks, numerical comparisons, rendered states, user journeys, actual downloads and independent rebuilds. Keep each result with the version and inputs it checked. After a fix rerun the failing selection and the wider set of affected journeys.
+
 Give each decision a stable ID. Pin the candidate version, snapshot, metric definitions, reporting cutoff, audience, delivery channel and proposed decision deadline. State what would change the recommendation. Agree on tolerances and critical journeys before running tests.
 
 Use the [acceptance worksheet](../assets/worksheets/acceptance.csv). Each row records one attempt. Give a retest a new test ID and link its predecessor. Duplicate a test for materially different roles, devices, environments or datasets. A screenshot should show the selection, version or run, time and result. For numeric checks retain the query or calculation and relevant output too. Use access-controlled evidence references when records are sensitive.

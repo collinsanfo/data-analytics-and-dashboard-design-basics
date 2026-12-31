@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 STARTER = ROOT / "scripts/start_project.py"
 CASE = ROOT / "examples/returns"
-KEYS = set("chelsea airline grid terminal campus checkout united london walmart vault".split())
+KEYS = set("chelsea airline grid terminal campus checkout united london walmart vault cleveland ford ryman".split())
 SHEETS = {
     "decision-brief": "decision_id",
     "acceptance": "test_id",
@@ -45,7 +45,9 @@ def models_in(path):
 
 def check_gallery():
     models = json.loads(read(ROOT / "assets/templates.json"))
-    require(len(models) == 10 and {m["key"] for m in models} == KEYS, "Unexpected template keys")
+    require(len(models) == len(KEYS) and {m["key"] for m in models} == KEYS, "Unexpected template keys")
+    require(models[11]["key"] == "ford", "Ford must be template 12")
+    require(models[12]["key"] == "ryman", "Ryman must be template 13")
     require(models == models_in(ROOT / "gallery.html"), "Gallery data differs from assets/templates.json")
     indexes = {name: read(ROOT / name) for name in ("SKILL.md", "TEMPLATES.md")}
     for model in models:
@@ -57,11 +59,40 @@ def check_gallery():
                 f"Invalid roles in {key}")
         require(all(re.fullmatch(r"#[a-fA-F0-9]{6}", model[f]) for f in ("ink", "tint")),
                 f"Invalid gallery colours in {key}")
-        require(model["format"] in {"amount", "percent", "currency", "points", "count"},
+        require(model["format"] in {"amount", "percent", "currency", "points", "count", "ratio"},
                 f"Unknown number format in {key}")
+        if key == "cleveland":
+            require([(v["key"], v["name"]) for v in model["variants"]] ==
+                    [("mesh", "Breathing Mesh"), ("lens", "Peer Lens")], "Cleveland variants differ")
+            for v in model["variants"]:
+                require(all(re.fullmatch(r"#[a-fA-F0-9]{6}", v[f]) for f in ("ink", "tint")),
+                        "Invalid Cleveland variant colours")
+            require(model["format"] == "ratio" and model["max"] > 1 and 1 in model["values"],
+                    "Cleveland gauge reference or equality test missing")
+        require(f"case '{key}':" in read(ROOT / "gallery.html"), f"Missing illustration for {key}")
         values, limit = model["values"], model["max"]
         require(len(values) == 4 and math.isfinite(limit) and limit > 0
                 and all(0 <= n <= limit for n in values), f"Invalid values in {key}")
+        if key == "ford":
+            samples = model["samples"]
+            require(len(samples) == 4 and model["format"] == "percent" and limit == 100,
+                    "Ford needs four periods on a percentage scale")
+            for i, sample in enumerate(samples):
+                units, signals = sample["units"], sample["signals"]
+                require(len(units) == len(signals) == 6 and all(type(u) is int and u > 0 for u in units),
+                        f"Expected six synthetic campaigns for Ford P{i + 1}")
+                require(units == sorted(units, reverse=True) and values[i] * sum(units) == 100 * units[0],
+                        f"Ford largest share does not reconcile for P{i + 1}")
+                require(set(signals) <= {"none", "phrase", "additional"},
+                        f"Unexpected Ford review signal for P{i + 1}")
+            require({s for row in samples for s in row["signals"]} == {"none", "phrase", "additional"},
+                    "Ford must demonstrate all three review outcomes")
+        if key == "ryman":
+            require(len(model["samples"]) == 4 and model["format"] == "percent", "Missing resort periods")
+            for sample, value in zip(model["samples"], values):
+                sales, income = sample["revenue"], sample["income"]
+                require(len(sales) == len(income) == 2 and min(sales) > 0, "Invalid property inputs")
+                require(math.isclose(100 * sum(income) / sum(sales), value), "Combined margin mismatch")
         recipe = f"references/template-{key}.md"
         for name, index in indexes.items():
             require(f"]({recipe})" in index, f"{name} lacks a link to {recipe}")
@@ -167,7 +198,34 @@ def check_starters(folder, models, headers):
         run(STARTER, folder, *args)
         require(models_in(project / "sketch.html") == [model], f"Wrong sketch for {key}")
         require(model["decision"] in read(project / "PROJECT.md"), f"Wrong brief for {key}")
+        for i, variant in enumerate(model.get("variants", [])):
+            name, art = variant["name"], variant["key"]
+            selected = folder / f"{key} {art}"
+            run(STARTER, folder, selected, "--template", key, "--variant", art)
+            for test in ([project, selected] if i == 0 else [selected]):
+                require(name in read(test / "PROJECT.md"), "Variant missing from working brief")
+                require(f'data-initial="{art}"' in read(test / "sketch.html"), "Wrong default treatment")
+                require(models_in(test / "sketch.html") == [model], "Variant lost shared measures")
+                require(f"](sketch.html#{key}/{art})" in read(test / "design.md"), "Missing local variant")
+                check_links(test)
         require("](sketch.html)" in read(project / "design.md"), f"Missing sketch link for {key}")
+        if key == "ford":
+            guide = project / "ford-verification.md"
+            verifier = project / "scripts/verify_campaigns.py"
+            require("](ford-verification.md)" in read(project / "design.md"), "Ford guide is not local")
+            require("](evidence/acceptance.csv)" in read(guide), "Ford acceptance sheet is not local")
+            require("](release.md)" in read(guide), "Ford release checks are not local")
+            require(read(verifier).strip() == read(ROOT / "scripts/verify_campaigns.py").strip(),
+                    "Ford checker differs from the original")
+            run(verifier, project, "--self-test")
+            for page in [guide, project / "design.md", project / "PROJECT.md"]:
+                require(not re.search(r"\]\(https?://[^)]+/(?:ford-verification\.md|verify_campaigns\.py|template-ford\.md)", read(page)),
+                        f"Private Ford dependency in {page}")
+        if key == "ryman":
+            verifier = project / "scripts/verify_resorts.py"
+            require(read(verifier).strip() == read(ROOT / "scripts/verify_resorts.py").strip(),
+                    "Resort checker differs from the original")
+            run(verifier, project, "--self-test")
         check_links(project)
         files = {p.name: p for p in (project / "evidence").glob("*.csv")}
         require(files.keys() == headers.keys(), f"Unexpected evidence sheets for {key}")
@@ -179,6 +237,10 @@ def check_starters(folder, models, headers):
         refusal = run(STARTER, folder, *args, expected=2)
         require("already exists" in refusal.stderr and before == snapshot(project),
                 f"Existing project was not protected for {key}")
+    for key, variant in (("vault", "lens"), ("cleveland", "invalid")):
+        path = folder / f"refused {key}"
+        run(STARTER, folder, path, "--template", key, "--variant", variant, expected=2)
+        require(not path.exists(), "Invalid variant left a project behind")
 
 
 def check_returns(folder):

@@ -4,11 +4,11 @@ A reusable analyst skill by **Collins Anfo**. Start with a stakeholder decision,
 
 [Choose a template](TEMPLATES.md) · [Read the skill](SKILL.md) · [Run the practice case](examples/returns/README.md) · [Download ZIP](https://github.com/collinsanfo/data-analytics-and-dashboard-design-basics/archive/refs/heads/main.zip)
 
-[![Ten dashboard design sketches in two rows, from a football stadium puzzle and an aircraft to a freight truck and a bank vault.](assets/templates.png)](TEMPLATES.md)
+[![Thirteen dashboard studies, including Ryman, Ford and two Cleveland Clinic views.](assets/templates.png)](TEMPLATES.md)
 
 ## Try it in a minute
 
-1. Download and extract the ZIP. Open **`gallery.html`** in a browser. The gallery runs offline. Choose any of the ten designs, change the sample period, toggle the theme or copy a project brief.
+1. Download and extract the ZIP. Open **`gallery.html`** in a browser. The gallery runs offline. Choose any of the thirteen studies, change the sample, toggle the theme or copy a project brief. [Cleveland Clinic](references/template-cleveland.md) offers Breathing Mesh and Peer Lens for the same decision.
 2. Open the selected [design guide](TEMPLATES.md). Each one explains what the stakeholder can decide, how the visual works, which comparisons need evidence and what to test.
 3. Start with the guide and the [worksheets](assets/worksheets/) directly, or use the skill with an assistant. The Python utilities require Python 3.10 or later and use only the standard library.
 
@@ -45,6 +45,9 @@ Run these commands from the extracted repository. On Windows, `py` can replace `
 ```sh
 python scripts/start_project.py --list
 python scripts/start_project.py ../funding-review --template vault
+python scripts/start_project.py ../peer-review --template cleveland --variant lens
+python scripts/start_project.py ../recall-review --template ford
+python scripts/verify_campaigns.py --self-test
 ```
 
 The generator creates `PROJECT.md`, the selected `design.md`, a working `sketch.html`, eight blank CSV worksheets and separate folders for raw, staged, curated, analysis, review and delivery files. It refuses to overwrite an existing directory. The generated sketch is an initial design reference. Connect the verified analysis and test a separate working dashboard before deployment.
@@ -77,7 +80,13 @@ python -B scripts/check_skill.py
 
 ## Build the interface
 
-Choose from the [ten designs](TEMPLATES.md), then read [role entrances](references/role-entrance.md), [tactile motion](references/tactile-interactions.md), [rounded controls](references/rounded-controls.md), [mobile layouts](references/mobile.md) and [plain-language findings](references/explain-results.md). The [portfolio guide](references/portfolio.md) covers offline and embedded delivery.
+Choose from the [thirteen studies](TEMPLATES.md), then read [role entrances](references/role-entrance.md), [tactile motion](references/tactile-interactions.md), [rounded controls](references/rounded-controls.md), [mobile layouts](references/mobile.md) and [plain-language findings](references/explain-results.md). The [portfolio guide](references/portfolio.md) covers offline and embedded delivery.
+
+The [Poolside to Banquet recipe](references/template-ryman.md) connects an annual operating statement to individual resort quarters. Open the [Ryman sketch](gallery.html#ryman) or create a project with `python scripts/start_project.py ../resorts --template ryman`. The [resort checker](scripts/verify_resorts.py) catches duplicate rows, inconsistent populations, missing baselines and an easy mistake in hotel reporting, averaging margins across properties of different sizes.
+
+The [Ford After Dark recipe](references/template-ford.md) covers a reversible entrance, four stakeholder views and a campaign reader. Try the [Ford sketch](gallery.html#ford), then follow the [independent verification walkthrough](references/ford-verification.md). The Ford starter includes a Python checker for campaign totals, row multiplication, same-row filters, ranked exclusions and annual exports. Its synthetic self-test runs offline. Supply your own authorised CSVs to check actual results.
+
+The [Cleveland Clinic recipe](references/template-cleveland.md) explains how four role views share verified measures across two visual treatments. Compare [ten analyses](references/template-cleveland.md#ten-analyses), reproduce a ranking reversal and [revise the decision paper](references/decision-papers.md#refresh-a-published-analysis) when the evidence changes. Choose `--variant mesh` (default) or `--variant lens` for the first sketch. Both are available in the generated project.
 
 The [optional React controls](assets/controls/) and [entrance components](assets/chooser/) are for hosts that support JSX, JSON, CSS, React, React DOM and Material Web. They need a compatible build environment. The HTML gallery and Python examples run independently. Keep the [third-party notices](assets/controls/notices.json) with the relevant components and Material Symbols.
 

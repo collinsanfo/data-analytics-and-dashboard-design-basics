@@ -1,6 +1,6 @@
 ---
 name: data-analytics-and-dashboard-design-basics
-description: "Plan, perform, validate and communicate professional data analysis. Use when someone needs stakeholder requirements, data sourcing or cleaning, KPI definitions, exploratory or diagnostic analysis, experiments, forecasting, a dashboard design or audit, a decision paper or a reproducible handover. Offers ten selectable interactive design templates, reusable worksheets and a runnable synthetic case. Supports a single requested stage or the complete seven-stage workflow."
+description: "Plan, perform, validate and communicate professional data analysis. Use when someone needs stakeholder requirements, data sourcing or cleaning, KPI definitions, exploratory or diagnostic analysis, experiments, forecasting, a dashboard design or audit, a decision paper or a reproducible handover. Offers thirteen selectable studies, two Cleveland Clinic variants, Ford’s campaign audit, Ryman’s resort and KPI checks, reusable worksheets and synthetic practice data. Supports a single requested stage or the complete seven-stage workflow."
 ---
 
 # Data Analytics and Dashboard Design Basics
@@ -9,12 +9,13 @@ Start with the decision. End with a tested result someone can act on, challenge 
 
 ## Choose a route
 
-- **List options first.** Give the [ten designs](TEMPLATES.md) with one sentence on the decision each supports. For a visual choice offer [the offline gallery](gallery.html). For industries instead, use the [industry menu](references/industries.md). Stop at the requested choice.
+- **List options first.** Give the [thirteen study templates](TEMPLATES.md) with one sentence on the decision each supports. For a visual choice offer [the offline gallery](gallery.html). For industries instead, use the [industry menu](references/industries.md). Stop at the requested choice.
+- **Concept review before a build.** When asked for options, present the requested number as distinct visual directions with one entrance and one decision view per image. Differentiate the subject, camera, composition, material, typography, chart and interaction. Check every printed figure against the source. Identify illustrative marks. Explain where each moving object comes from, what it responds to, how the view opens and how to return. Stop for the choice when requested. A concept is not an implemented template.
 - **A named design.** Read its linked recipe below. Adapt the visual mechanism to the new subject. Preserve an approved entrance or interior when a revision only concerns the other part.
 - **A new case.** If the user delegates the choice, select the closest analytical structure and state why. For a weak fit design a fresh visual around a useful measure. Keep the same evidence and accessibility requirements. Do not put branded imagery into an unrelated project.
 - **A numbered stage.** Deliver the requested stage and its evidence. For “Group 1 in text”, stop after the written brief. For later stages inspect existing work and repair missing dependencies. Never invent stakeholder approval.
 - **A completed dashboard or analysis.** Carry out the in-scope stages. Return the working files and an accurate account of what was tested. Preserve originals. Ask only about an unresolved choice that materially changes the work.
-- **An audit.** Trace one published figure back to individual records and one decision forward to the proposed action. Inspect other material claims and high-risk edge cases. Report severity, evidence, effect, fix and retest result.
+- **An audit.** Trace one published figure back to individual records and one decision forward to the proposed action. Inspect other material claims and high-risk edge cases. Report severity, evidence, effect, fix and retest result. For source-to-delivery testing use the [Ford verification walkthrough](references/ford-verification.md), including a filter that silently changes a comparison and a cross-year citation that can lose the reader’s place.
 - **Practice.** Run the [returns case](examples/returns/README.md) to see how a 14-day window reverses a 30-day result. Keep its illustrative figures separate from real findings.
 
 For a new working directory, optionally run `python scripts/start_project.py PROJECT --template vault` from the skill folder. Replace PROJECT with a new path and vault with the chosen key. Keep project files outside the installed skill. The command creates editable planning and evidence files with no downloads.
@@ -33,8 +34,11 @@ For a new working directory, optionally run `python scripts/start_project.py PRO
 | `london` | [Airbnb London](references/template-london.md) | Compare distributions, missing prices and local budget coverage. |
 | `walmart` | [Walmart](references/template-walmart.md) | Test seasonal stock rules against future outcomes available for backtesting. |
 | `vault` | [JPMorgan Chase](references/template-vault.md) | Reconcile two classifications of one balance and explain share changes. |
+| `cleveland` | [Cleveland Clinic](references/template-cleveland.md) | Compare workload, adjusted outcomes and peer sensitivity. Pick Breathing Mesh or Peer Lens. |
+| `ford` | [Ford · After Dark](references/template-ford.md) | Compare filing workload and whole-campaign exposure, trace overlapping vehicles and components, and audit classification against source text. |
+| `ryman` | [Ryman · Poolside to Banquet](references/template-ryman.md) | Explain why revenue and income diverged across properties, isolate one-time credits and inspect comparable quarters. |
 
-The [compact instrument](references/tactile-interactions.md#adapt-the-compact-instrument) is a generic starting component. Count the ten study designs once each across alternate covers, mobile layouts, stakeholder views and revisions. The gallery uses synthetic examples. Figures in the written recipes illustrate historical snapshots. Recompute for the actual source and period. Component filenames in recipes suggest a way to organise a build.
+The [compact instrument](references/tactile-interactions.md#adapt-the-compact-instrument) is a generic starting component. Count the thirteen study designs once each across alternate covers, mobile layouts, stakeholder views and revisions. The gallery uses synthetic examples. Figures in the written recipes illustrate historical snapshots. Recompute for the actual source and period. Component filenames in recipes suggest a way to organise a build.
 
 ## 1. Establish the stakeholder decision
 
@@ -88,15 +92,19 @@ Use [decision testing](references/decision-testing.md). Choose methods suited to
 
 ## 6. Build and verify the experience
 
-Read [dashboard design](references/dashboard.md), [chart selection](references/visual-analysis.md) and [plain-language findings](references/explain-results.md). Choose a chart for the comparison before designing its surroundings. Begin with one legible visual, the relevant benchmark, a small number of decision values and a way to inspect supporting evidence.
+Read [dashboard design](references/dashboard.md), [chart selection](references/visual-analysis.md) and [plain-language findings](references/explain-results.md). Choose a chart for the comparison before designing its surroundings. When several measures could lead to different decisions, show them together as [linked comparisons](references/dashboard.md#linked-comparisons). Put one comparison in focus and offer a distinct set of supporting views for each role. See [ten worked chart choices](references/template-cleveland.md#ten-analyses) for a single-period study.
 
-- Give leadership a comparison and material consequences, managers a diagnosis and options, specialists an exception list and calculation evidence. Full dashboard combines the views and deeper tools. Keep questions in the brief. Use descriptive labels and short findings on screen. Put secondary explanations in anchored notes that do not resize the layout.
+- Give leadership a comparison and material consequences, managers a diagnosis and options, specialists an exception list and calculation evidence. Open the full dashboard with a small set of primary KPIs and comparable changes above the first diagnostic view. Show scope and time period. Keep deeper tools within reach. See [Ryman](references/template-ryman.md) for a portfolio-to-property switch, historical detail and checks in both orientations. Keep questions in the brief. Use descriptive labels and short findings on screen. Put secondary explanations in anchored notes that do not resize the layout.
 - Use [role entrances](references/role-entrance.md), [rounded controls](references/rounded-controls.md) and [tactile motion](references/tactile-interactions.md) selectively. Hero selections open the appropriate role directly. A role switch carries compatible filters forward. Back returns in one step. Keep an appearance toggle at the top right. Anchor menus beneath their trigger. Avoid decorative arrows, repeated navigation and unsupported controls.
 - Apply [mobile guidance](references/mobile.md). Put one filter icon beside existing actions. Support tap, keyboard, touch rotation, reduced motion and both themes. Make each measure work without colour, sound, hover or motion. Keep the exit away from camera cutouts.
 - Connect the selection, numbers, labels, info notes, detail and export to a common data slice. Scope every filter. Label intentional fixed comparisons. Test actual rendered states at desktop and phone sizes, including zero, missing, empty and extreme values.
-- Prepare the [decision paper](references/decision-papers.md) when a report is in scope. Lead with the finding, then evidence, alternatives, constraints, recommendation and how it will be assessed. Link the final PDF from the brief. Render, inspect and compare every page with the analysis.
+- Prepare the [decision paper](references/decision-papers.md) when a report is in scope. Lead with the finding, then evidence, alternatives, constraints, recommendation and how it will be assessed. [Refresh linked briefs](references/decision-papers.md#refresh-a-published-analysis) after material changes. Recheck causes against competing explanations and rebuild each embedded PDF, text edition and delivery package. Render, inspect and compare every page with the analysis.
 
 **Exit check.** A reviewer can locate the action, explain its denominator, change a selection, verify a record, reset and return without losing context. Record the evidence in the [acceptance plan](assets/worksheets/acceptance.csv).
+
+### Verify the delivered analysis
+
+Recompute from a frozen source by a separate path. Validate each join at its proper grain. For text indicators preserve exact wording alongside independently reviewed cases and counterexamples. Test shared selections across the heading, chart, comparison, detail and downloaded bytes. Check small groups where the requested exclusion exceeds the visible population. Follow a reference outside the selection and back. Save the original failure, expected answer and successful regression. The [Ford example](references/ford-verification.md) separates calculation checks from screen, export, PDF and clean rebuild evidence. Adapt the controls and test counts to the new study.
 
 ## 7. Recommend, deliver and follow up
 

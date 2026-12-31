@@ -6,6 +6,25 @@ For multiple decision levels, map [stakeholder views](stakeholder-views.md) befo
 
 Start from the user’s first decision. Sketch the question each view answers and the interaction that reveals its evidence. Use the fewest views that do the job. A strong pattern for a large project is overview, peer comparison, trend, segment diagnosis, record explorer and scenario. Name the views in stakeholder language. Skip views without supporting evidence.
 
+## First glance at the full dashboard
+
+Start with the handful of measures that explain the decision. Build one visual sentence. In [Ryman](template-ryman.md) revenue less expenses gives operating income, and income divided by revenue gives margin. Show scope, reporting period and a like-for-like comparison beside the amounts. Bind the figures to unrounded source values. State percentage points separately from relative changes. Leave unsupported baselines blank and explain the gap in the detail.
+
+A switch can replace the group figures with operating measures for a named location. Keep a fixed annual portfolio clearly labelled when a property quarter changes. Only pool percentages from their compatible numerators and denominators. An unweighted average answers a different question. Let a tap or keyboard activation open the figure’s history, including units, precise values and the selected period. Keep the report stationary and restore focus on dismissal.
+
+Place the diagnostic view immediately below. A property image, product or instrument earns its space when it identifies a selection and helps the reader move between records. Bind it to the chart, controls and detailed evidence. Avoid repeating the headline block lower down. Retain the comparative history there if it answers a distinct question.
+
+## Linked comparisons
+
+The [Ford example](template-ford.md) links a concentration control, a two-year comparison and a downloaded file. Calculate the effective limit once from the active selection. When a scope narrows to three items, every comparison using the displayed limit of three must honour it. Preserve the active period when viewing a record from another year. Run the [regression cases](ford-verification.md) against both the visible controls and the downloaded rows.
+
+When a reader has to choose between two priorities, put the evidence in the same frame. Give one visual the most space, with two or three quieter comparisons on a shared selection. Place independent controls inside the chart they affect. Leave the key numbers, units, denominators, missing groups and material qualifications visible. Avoid four equally loud headline figures or one page per chart.
+
+1. Write one decision and its strongest counterexample for each role. Choose a different starting comparison, order and level of detail for each. Let a full view combine the useful analyses. Preserve a clear route to exact supporting records and exports.
+2. Organise depth by task. In [Cleveland Clinic](template-cleveland.md), Overview shows the priorities, Analysis tests them, Comparisons explains the benchmark and Hospitals exposes the public records. Jump links scroll to real sections. Pair charts on wide screens and stack them in reading order on phones. A sticky header must leave the target title visible.
+3. Keep the global selection in one state object. List where each control applies and the fields to clear when it changes. Make a cell in a sensitivity grid set both its row and column. Changing a scenario must leave observed charts and raw record downloads intact. Preserve compatible filters on a role change. Return to the entrance in a single Back action.
+4. Test shared state from several directions. Start from a saved link, switch a role, select a chart row, change a benchmark, test a local control, export, reset and return. Recalculate both the changing figures and a deliberately fixed one. Check the print edition against a labelled reference selection.
+
 ## Default design across industries
 
 Use [Material 3 shapes and SwiftUI-style controls](rounded-controls.md) for all tabs. Use the included working controls where appropriate, preserve the host's evidence and export features, and keep the visual identity specific to the case. Carry revisions into the entire dashboard and its saved copies. Check open dropdowns and every secondary page. Apply the [phone layouts and embedded viewer checks](mobile.md) across the entire journey, including case studies when present.

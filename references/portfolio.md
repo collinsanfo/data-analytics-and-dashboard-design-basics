@@ -22,3 +22,11 @@ The two reference cases use `/data-analysis/adm` and `/data-analysis/stony-brook
 Enter from the gallery on desktop and a touch phone. Inspect every period, both document links, the animated hero, role destinations, Decisions, filter reset, dial, theme, one-step return and expanded exit. Check horizontal overflow in both parent and frame, images, network errors, keyboard behaviour, reduced motion and a reload at a deep URL. Exercise an existing case to catch regressions. Use synthetic low bandwidth for the cold path and check a repeat visit.
 
 When the user requests publication, use the site's supported workflow, verify the deployed version and repeat the public journey. Report working links, scope and any simulated-device limitations. A saved version and a local preview are separate delivery states.
+
+## A collection of studies
+
+Inventory completed analyses separately from design variants and abandoned drafts. Keep one stable route per decision. Offer genuinely different treatments of the same evidence within that case and preserve old links. Check each hero, dashboard and brief against the same revision.
+
+Let visitors judge both kinds of work. Pair a settled entrance with a legible analysis frame. Give each study one concrete finding with period and scope. Provide direct routes to try the dashboard, inspect the case or read the brief. Reserve detailed methods, counterexamples and decisions for the case. Distinguish an independent analysis from commissioned work. Never claim business impact from a proposed change.
+
+Choose an opening study that demonstrates a decision under uncertainty. Sequence the rest to contrast the evidence and interaction. Use a short industry or method filter only when it helps discovery. Keep every item discoverable with a keyboard and by touch. Preserve gallery position and filtering after a case visit. Avoid loading all the dashboards or playing several videos at once. Check previews with fonts loaded and data populated. Confirm all locales, existing routes, both display modes, deep links, source attribution and the way back in a clean browser.

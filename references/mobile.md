@@ -4,6 +4,12 @@ Follow [Plain-language findings](explain-results.md). Keep management questions 
 
 Use these defaults for the chooser, every stakeholder workspace, the full dashboard and any case study that embeds them. Preserve the desktop experience and the project's existing calculations. Size the layout to the space the dashboard actually gets after the host’s controls and safe areas. A phone in landscape can be wider than a small tablet and only 250 px tall.
 
+## Check the first comparison
+
+A short KPI row can become a two-by-two group on a narrow phone. Test the longest location name, negative changes, the first year without a baseline, landscape at 568 × 320 and a narrow portrait at 320 × 568. Use the actual frame height and loaded fonts. Confirm the whole group remains tappable. If a history note will clip, place it on the free side of the selected measure, limit its height and preserve an accessible dismissal.
+
+After the user has scrolled to a low grid row, measure the current photo position before a swipe test. Alternate direction, tap a different record while the transition is active and verify the image, caption and number converge to that record. Back and Forward should restore the expected destination and scroll position. Test a reversal midway through a transition and verify the motion continues from the visible frame.
+
 ## First screen
 
 - Lead with the answer, period, units and the chart that explains it. Use one column with roughly 10–16 px gutters and 12 px gaps. Pair small metrics only when both values and their units fit. Remove repeated headings, decorative labels and instructions. Put longer context in the brief or a [floating information panel](#explanations-without-layout-changes) beside the chart title and download action. Keep qualifications that change the meaning visible.

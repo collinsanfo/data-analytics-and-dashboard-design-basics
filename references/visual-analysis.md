@@ -10,6 +10,8 @@ Sketch two versions using real labels, the largest value and the smallest credib
 - [Work through retail returns](#worked-example-of-retail-returns)
 - [Test the rendered comparison](#test-the-rendered-comparison)
 
+For several comparisons in one reporting window, see the [Cleveland Clinic chart guide](template-cleveland.md#ten-analyses). It pairs ten chart types with decisions, marking rules, controls and checks. Use only those that add evidence to the current case. Check [linked comparisons](dashboard.md#linked-comparisons) when a single screen would otherwise hide the counterexample.
+
 ## Choose the comparison
 
 | Reader needs to | Start with | Use an alternative when | Check for a misleading reading |
@@ -86,3 +88,9 @@ Read only the `All` rows from `generated/rates.csv` for this view. The file stor
 2. Select apparel. The 30-day bars should read 2/10 and 6/20. The 14-day bars should read 2/10 and 2/20. Verify the headline, scale, text equivalent and export all reflect the selection.
 3. Filter to accessories. The 30-day rate stays at 10% while returned units fall from three to two. Check that the labels convey both facts. Reset and confirm the original reversal.
 4. Exercise zero, missing, withheld and incomplete states on permitted test data. Verify the marks themselves, legend, accessible table and exported values. Record the expected result, observed result and remaining gaps. Separate [dashboard navigation checks](dashboard.md) and [mobile layout checks](mobile.md) from checks on the numbers.
+
+## Adding depth without repeating a chart
+
+Before adding a view, record its decision, grain, comparison, encoding, interaction and the action that could change. Reject a second depiction of the same result unless it improves access or exposes a distinct test. [Poolside to Banquet](template-ryman.md) shows how a change in rank, dependence on a single property and offsetting quarterly movements lead to different investigations.
+
+Test visual geometry as well as labels. For a fixed-angle rose, sector area is proportional to squared radius. If the centre is hollow, interpolate the squared radius above the hole before taking a square root. Reconcile both sides of any flow and check ribbon membership after filtering. Expose exact amounts on focus or tap. Keep a useful static reading when motion is reduced.
